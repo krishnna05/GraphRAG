@@ -6,6 +6,12 @@ from app.retrieval.hybrid import fuse, retrieve
 
 
 class HybridTests(TestCase):
+    def test_semantic_rank_breaks_equal_fusion_scores(self):
+        a, b = {"name": "a"}, {"name": "b"}
+        hits = fuse(vector=[b, a], text=[a, b])
+        self.assertEqual(hits[0]["rrf"], hits[1]["rrf"])
+        self.assertEqual(hits[0]["name"], "b")
+
     def test_duplicate_votes_and_ties(self):
         a, b, c = ({"name": key} for key in "abc")
         result = fuse(vector=[a, a, b], text=[c, b])

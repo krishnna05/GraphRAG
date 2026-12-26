@@ -18,7 +18,10 @@ def fuse(**rankings: list[dict]) -> list[dict]:
     for key, row in rows.items():
         row["ranks"] = ranks[key]
         row["rrf"] = fsum(1 / (60 + rank) for rank in ranks[key].values())
-    return sorted(rows.values(), key=lambda row: (-row["rrf"], row["name"]))
+    # Equal rank sums are common on small corpora. Prefer the closer semantic match.
+    return sorted(rows.values(), key=lambda row: (
+        -row["rrf"], row["ranks"].get("vector", float("inf")), row["name"]
+    ))
 
 
 def retrieve(store, question: str, vector: list[float]) -> tuple[list[dict], list[str]]:
