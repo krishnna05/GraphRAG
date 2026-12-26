@@ -1,13 +1,15 @@
 """Prepare all model outputs before starting the database transaction."""
-from app.ingestion.chunker import split_document
-from app.services.embeddings import embed
-from app.services.llm import OllamaService
+from app.services.embeddings import Embeddings
+from app.services.llm import LanguageService
 from app.storage.passages import PassageStore
 
 
-def index_document(store: PassageStore, llm: OllamaService, model: str, name: str, text: str) -> int:
-    chunks = split_document(name, text)
-    vectors = embed(llm.client, [chunk.text for chunk in chunks])
+def index_document(store: PassageStore, llm: LanguageService, model: str, name: str, text: str,
+                   *, embeddings: Embeddings) -> int:
+    if store.space != embeddings.space:
+        raise ValueError("Embedding model and index must match.")
+    chunks = embeddings.split(name, text)
+    vectors = embeddings.encode([chunk.text for chunk in chunks])
     passages = []
     for chunk, vector in zip(chunks, vectors, strict=True):
         nodes, edges = llm.extract_graph_elements(chunk.text, chunk.document_name, model)

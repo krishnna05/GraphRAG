@@ -63,7 +63,18 @@ ollama_api_key = _get_setting("OLLAMA_API_KEY", "")
 if ollama_api_key:
     os.environ["OLLAMA_API_KEY"] = ollama_api_key
 
-if OLLAMA_HOST.rstrip("/") == "https://ollama.com":
+LLM_PROVIDER = _get_setting("LLM_PROVIDER", "ollama").strip().lower()
+EMBEDDING_PROVIDER = _get_setting(
+    "EMBEDDING_PROVIDER", "local" if LLM_PROVIDER == "groq" else "ollama"
+).strip().lower()
+GROQ_API_KEY = _get_setting("GROQ_API_KEY", "").strip()
+if LLM_PROVIDER not in {"groq", "ollama"} or EMBEDDING_PROVIDER not in {"local", "ollama"}:
+    raise ValueError("Expected LLM_PROVIDER groq/ollama and EMBEDDING_PROVIDER local/ollama.")
+
+if LLM_PROVIDER == "groq":
+    DEFAULT_MODEL = _get_setting("GROQ_MODEL", "openai/gpt-oss-20b")
+    AVAILABLE_MODELS = [DEFAULT_MODEL]
+elif OLLAMA_HOST.rstrip("/") == "https://ollama.com":
     AVAILABLE_MODELS = ["gemma4:31b"]
 else:
     AVAILABLE_MODELS = ["llama3.2", "mistral", "phi3"]

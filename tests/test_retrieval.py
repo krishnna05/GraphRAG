@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 
 from app.ingestion.pipeline import index_document
 from app.retrieval.pipeline import run_attributed_graph_rag
-from app.services.embeddings import DIMENSIONS
+from app.services.embeddings import DIMENSIONS, OllamaEmbeddings
 from app.storage.neo4j_store import Neo4jGraphStore
 from app.storage.passages import PassageStore
 
@@ -13,7 +13,8 @@ class RetrievalTests(TestCase):
     def setUp(self):
         self.llm = Mock()
         self.llm.client.embed.return_value.embeddings = [[1.] * DIMENSIONS]
-        self.graph = Mock()
+        self.graph = Mock(space=OllamaEmbeddings.space)
+        self.encoder = OllamaEmbeddings(self.llm.client)
 
     def test_isolated_entity(self):
         self.graph.query_nodes_by_text.return_value = [
@@ -30,17 +31,17 @@ class RetrievalTests(TestCase):
             dict(chunk=text, offset=12, score=0.8, sources=["Doc"]) for text in ("one", "two")
         ]
         self.llm.answer.return_value = "Answer [2]"
-        result = run_attributed_graph_rag("Question", self.graph, self.llm, semantic=True)
+        result = run_attributed_graph_rag("Question", self.graph, self.llm, embeddings=self.encoder)
         source, = result.sources
         self.assertEqual((source.citation_id, source.reference_text, source.score), (2, "two", 0.8))
         self.llm.answer.return_value = "Answer [99]"
-        result = run_attributed_graph_rag("Question", self.graph, self.llm, semantic=True)
+        result = run_attributed_graph_rag("Question", self.graph, self.llm, embeddings=self.encoder)
         self.assertNotIn("[99]", result.content)
 
     def test_extraction_failure_does_not_write(self):
         self.llm.extract_graph_elements.side_effect = ValueError("bad extraction")
         with self.assertRaisesRegex(ValueError, "bad extraction"):
-            index_document(self.graph, self.llm, "model", "Doc", "Example")
+            index_document(self.graph, self.llm, "model", "Doc", "Example", embeddings=self.encoder)
         self.graph.save.assert_not_called()
 
     @skipUnless(os.getenv("TEST_NEO4J_URI"), "Requires a disposable Neo4j 2026.01+ instance")
@@ -50,6 +51,6 @@ class RetrievalTests(TestCase):
         store = PassageStore(graph)
         self.llm.extract_graph_elements.return_value = ([], [])
         for _ in range(2):
-            index_document(store, self.llm, "model", "Fixture", "Test passage")
+            index_document(store, self.llm, "model", "Fixture", "Test passage", embeddings=self.encoder)
         hits = store.search([1.] * DIMENSIONS)
         self.assertEqual([h["chunk"] for h in hits], ["Test passage"])

@@ -8,32 +8,34 @@ from app.models import GraphEdge, GraphNode, normalize_entity_name
 
 def _parse_json_object(content: str, model_name: str) -> Dict[str, Any]:
     if not content or not content.strip():
-        raise ValueError(f"Ollama returned an empty response for model '{model_name}'.")
+        raise ValueError(f"Model returned an empty response for model '{model_name}'.")
 
     try:
         parsed = json.loads(content)
     except json.JSONDecodeError:
         object_start = content.find("{")
         if object_start == -1:
-            raise ValueError(f"Ollama did not return a JSON object for model '{model_name}'.") from None
+            raise ValueError(f"Model did not return a JSON object for model '{model_name}'.") from None
 
         try:
             parsed, _ = json.JSONDecoder().raw_decode(content[object_start:])
         except json.JSONDecodeError as exc:
-            raise ValueError(f"Ollama returned malformed JSON for model '{model_name}'.") from exc
+            raise ValueError(f"Model returned malformed JSON for model '{model_name}'.") from exc
 
     if not isinstance(parsed, dict):
-        raise ValueError(f"Ollama returned a non-object JSON response for model '{model_name}'.")
+        raise ValueError(f"Model returned a non-object JSON response for model '{model_name}'.")
 
     return parsed
 
 
-class OllamaService:
-    """Owns all Ollama interaction and prompt construction."""
+class LanguageService:
+    """Shared extraction and answer handling for chat providers."""
 
-    def __init__(self, host: str):
-        self.client = OllamaClient(host=host)
-        self.supports_structured_outputs = urlsplit(host).hostname != "ollama.com"
+    def chat(self, model: str, prompt: str, *, json_mode: bool) -> str:
+        raise NotImplementedError
+
+    def answer(self, model_name: str, prompt: str) -> str:
+        return self.chat(model_name, prompt, json_mode=False)
 
     def extract_graph_elements(
         self, document_content: str, document_name: str, model_name: str
@@ -53,21 +55,13 @@ Use this schema:
 Text to analyze:
 {document_content}
 """
-        chat_options = {"format": "json"} if self.supports_structured_outputs else {}
-        completion = self.client.chat(
-            model=model_name,
-            messages=[{"role": "user", "content": prompt}],
-            **chat_options,
-        )
-        response_content = completion["message"]["content"]
+        response_content = self.chat(model_name, prompt, json_mode=True)
         parsed = _parse_json_object(response_content, model_name)
 
         nodes: List[GraphNode] = []
-        entity_lookup = {}
         for raw in parsed.get("nodes", []):
             name = str(raw["name"]).strip()
             key = normalize_entity_name(name)
-            entity_lookup[key] = name
             nodes.append(
                 GraphNode(
                     entity_key=key,
@@ -96,6 +90,15 @@ Text to analyze:
             )
         return nodes, edges
 
-    def answer(self, model_name: str, prompt: str) -> str:
-        response = self.client.chat(model=model_name, messages=[{"role": "user", "content": prompt}])
-        return response["message"]["content"]
+
+class OllamaService(LanguageService):
+    """Adapt local or cloud Ollama chat to the shared extraction pipeline."""
+
+    def __init__(self, host: str):
+        self.client = OllamaClient(host=host)
+        self.supports_structured_outputs = urlsplit(host).hostname != "ollama.com"
+
+    def chat(self, model: str, prompt: str, *, json_mode: bool) -> str:
+        options = {"format": "json"} if json_mode and self.supports_structured_outputs else {}
+        result = self.client.chat(model=model, messages=[{"role": "user", "content": prompt}], **options)
+        return result["message"]["content"]

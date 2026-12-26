@@ -1,20 +1,20 @@
 import re
-from app.services.embeddings import embed
+from app.services.embeddings import Embeddings
 from app.storage.passages import PassageStore
 from app.storage.neo4j_store import Neo4jGraphStore
-from app.services.llm import OllamaService
+from app.services.llm import LanguageService
 from app.models import AttributedAnswer, SourceAttribution
 
 
 def run_attributed_graph_rag(
-    user_query: str, graph_store: Neo4jGraphStore, llm: OllamaService,
-    model_name: str = "llama3.2", *, semantic: bool = False,
+    user_query: str, graph_store: Neo4jGraphStore, llm: LanguageService,
+    model_name: str = "llama3.2", *, embeddings: Embeddings | None = None,
 ) -> AttributedAnswer:
     if not user_query.strip():
         raise ValueError("Enter a question.")
-    if semantic:
-        vector = embed(llm.client, [user_query])[0]
-        hits = PassageStore(graph_store).search(vector)
+    if embeddings is not None:
+        vector = embeddings.encode([user_query])[0]
+        hits = PassageStore(graph_store, embeddings.space).search(vector)
         if not hits:
             return AttributedAnswer("No indexed passages. Ingest documents in semantic mode.", [], [])
         return _generate(user_query, llm, model_name, hits, [f"Retrieved {len(hits)} passages by cosine similarity"])
@@ -61,7 +61,7 @@ QUESTION: {user_query}
 """
     try:
         answer_text = llm.answer(model_name, prompt)
-        trace_steps.append("✅ Generated attributed text from local LLM")
+        trace_steps.append("✅ Generated attributed answer")
         attributions = []
         for citation in sorted(set(re.findall(r"\[(\d+)\]", answer_text)), key=int):
             key = f"[{citation}]"

@@ -2,15 +2,15 @@ import streamlit as st
 from app.ingestion.pipeline import index_document
 from app.storage.passages import PassageStore
 
-from app.config import AVAILABLE_MODELS, DEFAULT_MODEL, NEO4J_PASSWORD, NEO4J_URI, NEO4J_USER, OLLAMA_HOST
+from app.config import AVAILABLE_MODELS, DEFAULT_MODEL, NEO4J_PASSWORD, NEO4J_URI, NEO4J_USER, LLM_PROVIDER, EMBEDDING_PROVIDER
 from app.storage.neo4j_store import Neo4jGraphStore
-from app.services.llm import OllamaService
+from app.services.factory import embedding_service, language_service
 from app.retrieval.pipeline import run_attributed_graph_rag
 
 def main() -> None:
     st.set_page_config(page_title="GraphRAG", page_icon="🔍", layout="wide")
     st.title("GraphRAG: Knowledge Graph-based Retrieval-Augmented Generation")
-    st.markdown("Developed by Krishna Vishwakarma | Powered by Neo4j and Ollama LLMs")
+    st.markdown("Developed by Krishna Vishwakarma | Powered by Neo4j and configurable language models")
     st.divider()
     st.markdown("""
     This system implements **Knowledge Graph-based Retrieval-Augmented Generation (GraphRAG)**:
@@ -31,14 +31,17 @@ def main() -> None:
         db_uri = st.sidebar.text_input("Neo4j Database URI", NEO4J_URI)
         db_user = st.sidebar.text_input("Neo4j Username", NEO4J_USER)
         db_pass = st.sidebar.text_input("Neo4j Password", type="password")
-    model_choice = st.sidebar.selectbox("Local Inference Model", AVAILABLE_MODELS, index=AVAILABLE_MODELS.index(DEFAULT_MODEL) if DEFAULT_MODEL in AVAILABLE_MODELS else 0)
+    model_choice = st.sidebar.selectbox(f"Inference model ({LLM_PROVIDER})", AVAILABLE_MODELS, index=AVAILABLE_MODELS.index(DEFAULT_MODEL) if DEFAULT_MODEL in AVAILABLE_MODELS else 0)
 
     semantic = st.sidebar.toggle(
-        "Semantic search", value=False,
-        help="Use Neo4j vector search for ingestion and queries. Requires embeddinggemma on Ollama and Neo4j 2026.01+.",
+        "Semantic search", value=EMBEDDING_PROVIDER == "local",
+        help="Use Neo4j vector search for ingestion and queries. Requires Neo4j 2026.01+.",
     )
     if semantic:
-        st.sidebar.caption("Re-ingest older documents in this mode to index their passages.")
+        model_label = "MiniLM (CPU)" if EMBEDDING_PROVIDER == "local" else "EmbeddingGemma (Ollama)"
+        st.sidebar.caption(f"{model_label}. Re-index documents when switching embedding models.")
+    if LLM_PROVIDER == "groq":
+        st.sidebar.info("Groq processes submitted text, questions and retrieved context. Use public data only.")
 
     if "has_nodes" not in st.session_state:
         st.session_state.has_nodes = False
@@ -71,9 +74,13 @@ def main() -> None:
             try:
                 with st.spinner("Extracting elements and relationships using LLM..."):
                     store = Neo4jGraphStore(db_uri, db_user, db_pass)
-                    llm = OllamaService(OLLAMA_HOST)
+                    llm = language_service()
                     if semantic:
-                        count = index_document(PassageStore(store), llm, model_choice, user_doc_name, document_payload)
+                        encoder = embedding_service()
+                        count = index_document(
+                            PassageStore(store, encoder.space), llm, model_choice,
+                            user_doc_name, document_payload, embeddings=encoder,
+                        )
                         st.success(f"Indexed {count} passages and their extracted graph.")
                     else:
                         nodes, edges = llm.extract_graph_elements(document_payload, user_doc_name, model_choice)
@@ -91,7 +98,7 @@ def main() -> None:
                     st.session_state.processed_docs.append(user_doc_name)
             except Exception as exc:
                 st.error(f"Failed to ingest: {exc}")
-                st.info("Ensure Neo4j is online and the selected Ollama model is available.")
+                st.info("Ensure Neo4j is online and the selected model is available.")
             finally:
                 if store:
                     store.shutdown()
@@ -109,7 +116,8 @@ def main() -> None:
                 with st.spinner("Traversing graph and resolving query..."):
                     store = Neo4jGraphStore(db_uri, db_user, db_pass)
                     rag_result = run_attributed_graph_rag(
-                        user_query, store, OllamaService(OLLAMA_HOST), model_choice, semantic=semantic
+                        user_query, store, language_service(), model_choice,
+                        embeddings=embedding_service() if semantic else None,
                     )
                 st.subheader("🔬 Path Traversals & Trace Logs")
                 for step in rag_result.execution_steps:
@@ -148,7 +156,7 @@ def main() -> None:
             finally:
                 if store:
                     store.shutdown()
-        if st.button("🗑️ Clear Database Graph"):
+        if LLM_PROVIDER != "groq" and st.button("🗑️ Clear Database Graph"):
             store = None
             try:
                 store = Neo4jGraphStore(db_uri, db_user, db_pass)

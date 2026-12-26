@@ -1,3 +1,8 @@
 streamlit==1.64.0
 ollama==0.6.3
 neo4j==5.28.5
+httpx==0.28.1
+onnxruntime==1.23.2
+tokenizers==0.22.2
+huggingface-hub==0.36.0
+numpy>=1.26,<3
