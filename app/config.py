@@ -78,3 +78,4 @@ elif OLLAMA_HOST.rstrip("/") == "https://ollama.com":
     AVAILABLE_MODELS = ["gemma4:31b"]
 else:
     AVAILABLE_MODELS = ["llama3.2", "mistral", "phi3"]
+DEMO_MODEL = _get_setting("GROQ_MODEL", "openai/gpt-oss-20b")
