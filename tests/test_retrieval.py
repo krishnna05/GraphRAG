@@ -1,3 +1,4 @@
+import json
 import os
 from unittest import TestCase, skipUnless
 from unittest.mock import Mock, patch
@@ -8,6 +9,10 @@ from app.retrieval.pipeline import run_attributed_graph_rag
 from app.services.embeddings import DIMENSIONS, OllamaEmbeddings
 from app.storage.neo4j_store import Neo4jGraphStore
 from app.storage.passages import PassageStore
+
+
+def response(quote, number=1):
+    return json.dumps({"claims": [{"text": quote, "evidence": [{"id": number, "quote": quote}]}]})
 
 
 class RetrievalTests(TestCase):
@@ -22,20 +27,23 @@ class RetrievalTests(TestCase):
             dict(entity_key="task", name="Task", summary="An assigned item")
         ]
         self.graph.fetch_hops_context.return_value = []
-        self.llm.answer.return_value = "An assigned item [1]"
+        self.graph.fetch_passages.return_value = [
+            dict(name="c", chunk="An assigned item", sources=["Task"], offset=0)
+        ]
+        self.llm.chat.side_effect = [response("An assigned item"), '{"supported":[true]}']
         run_attributed_graph_rag("Task", self.graph, self.llm)
-        self.assertIn("An assigned item", self.llm.answer.call_args.args[1])
+        self.assertIn("An assigned item", self.llm.chat.call_args_list[0].args[1])
 
     @patch("app.retrieval.pipeline.PassageStore")
     def test_semantic_citations(self, store):
         store.return_value.search.return_value = [
-            dict(chunk=text, offset=12, score=0.8, sources=["Doc"]) for text in ("one", "two")
+            dict(name=text, chunk=text, offset=12, score=0.8, sources=["Doc"]) for text in ("one", "two")
         ]
-        self.llm.answer.return_value = "Answer [2]"
+        self.llm.chat.side_effect = [response("two", 2), '{"supported":[true]}']
         result = run_attributed_graph_rag("Question", self.graph, self.llm, embeddings=self.encoder)
         source, = result.sources
         self.assertEqual((source.citation_id, source.reference_text, source.score), (2, "two", 0.8))
-        self.llm.answer.return_value = "Answer [99]"
+        self.llm.chat.side_effect = [response("two", 99)]
         result = run_attributed_graph_rag("Question", self.graph, self.llm, embeddings=self.encoder)
         self.assertNotIn("[99]", result.content)
 
@@ -72,9 +80,19 @@ class RetrievalTests(TestCase):
         paths = store.expand([seed["name"]])
         end = next(row for row in paths if row["chunk"] == "Final evidence")
         self.assertEqual(end["path"], ["alpha -USES-> bridge", "bridge -USES-> omega"])
-        self.llm.answer.return_value = "Example [1]"
+        self.llm.chat.side_effect = [response("Zetaseed"), '{"supported":[true]}']
         result = run_attributed_graph_rag(
             "Zetaseed", graph, self.llm, embeddings=self.encoder, hybrid=True
         )
         self.assertTrue(result.sources)
-        self.assertIn("Graph path:", self.llm.answer.call_args.args[1])
+        self.assertIn("Graph path:", self.llm.chat.call_args_list[0].args[1])
+        graph_only = PassageStore(graph, None)
+        self.llm.extract_graph_elements.return_value = ([node("unique")], [])
+        text = "Leading text. " * 30 + "Original evidence."
+        index_document(graph_only, self.llm, "model", "Graph only", text)
+        self.llm.chat.side_effect = [response("Original evidence."), '{"supported":[true]}']
+        result = run_attributed_graph_rag("unique", graph, self.llm)
+        source, = result.sources
+        self.assertEqual(text[source.start:source.end], source.reference_text)
+        self.assertEqual(source.doc_source, "Graph only")
+        self.assertGreater(source.start, 250)

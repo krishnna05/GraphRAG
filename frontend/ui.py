@@ -15,7 +15,7 @@ def main() -> None:
     st.markdown("""
     This system implements **Knowledge Graph-based Retrieval-Augmented Generation (GraphRAG)**:
     - **Multi-hop reasoning**: Traverses interconnected elements across source files.
-    - **Citations provenance**: Maps generated [N] references to retrieved graph context.
+    - **Source evidence**: Links claims to exact excerpts from indexed documents.
     - **Audit trails**: Displays retrieval and traversal steps.
     """)
 
@@ -78,24 +78,18 @@ def main() -> None:
                 with st.spinner("Extracting elements and relationships using LLM..."):
                     store = Neo4jGraphStore(db_uri, db_user, db_pass)
                     llm = language_service()
-                    if semantic:
-                        encoder = embedding_service()
-                        count = index_document(
-                            PassageStore(store, encoder.space), llm, model_choice,
-                            user_doc_name, document_payload, embeddings=encoder,
-                        )
-                        st.success(f"Indexed {count} passages and their extracted graph.")
-                    else:
-                        nodes, edges = llm.extract_graph_elements(document_payload, user_doc_name, model_choice)
-                        store.insert_nodes(nodes)
-                        store.insert_edges(edges)
-                        st.success(f"Successfully loaded {len(nodes)} entities and {len(edges)} relationships.")
-                        with st.expander("Ingested Entities Details"):
-                            for node in nodes:
-                                st.write(f"🔹 **{node.display_name}** ({node.category}): {node.summary}")
-                        with st.expander("Ingested Relationships Details"):
-                            for edge in edges:
-                                st.write(f"🔗 {edge.source_name} --[{edge.edge_type}]--> {edge.target_name}: {edge.context}")
+                    encoder = embedding_service() if semantic else None
+                    indexed = index_document(
+                        PassageStore(store, encoder.space if encoder else None), llm, model_choice,
+                        user_doc_name, document_payload, embeddings=encoder,
+                    )
+                    st.success(f"Indexed {indexed.count} passages and their extracted graph.")
+                    with st.expander("Extracted entities"):
+                        for node in indexed.nodes:
+                            st.text(f"{node.display_name} ({node.category}) · {node.summary}")
+                    with st.expander("Extracted relationships"):
+                        for edge in indexed.edges:
+                            st.text(f"{edge.source_name} — {edge.edge_type} → {edge.target_name} · {edge.context}")
                 st.session_state.has_nodes = True
                 if user_doc_name not in st.session_state.processed_docs:
                     st.session_state.processed_docs.append(user_doc_name)
@@ -126,18 +120,21 @@ def main() -> None:
                 for step in rag_result.execution_steps:
                     st.text(step)
                 st.subheader("💬 Generated Answer")
-                st.write(rag_result.content)
-                st.subheader("📚 Source Attributions")
+                st.text(rag_result.content)
                 if rag_result.sources:
+                    st.subheader("Source evidence")
+                    st.caption("Quotes match stored text. A second model call checks claim support and can make mistakes.")
                     for source in rag_result.sources:
-                        with st.expander(f"Source [{source.citation_id}]: {source.doc_source}"):
+                        with st.expander(f"Source [{source.citation_id}] · {source.doc_source}"):
+                            st.caption("Claim")
+                            st.text(source.claim_text)
+                            st.caption(f"Exact excerpt · characters {source.start}–{source.end} (end exclusive)")
+                            st.code(source.reference_text, language=None, wrap_lines=True)
+                            st.text(f"Chunk {source.chunk_id}")
                             if source.score is not None:
                                 st.caption(f"Vector similarity {source.score:.3f}")
-                            st.write(f"**Document Name:** {source.doc_source}")
-                            st.write(f"**Context Text:** {source.reference_text}")
-                            st.write(f"**Reasoning Trace:** {' ➔ '.join(source.path_trace)}")
-                else:
-                    st.info("No citation references matched the generated answer.")
+                            for step in source.path_trace:
+                                st.text(step)
             except Exception as exc:
                 st.error(f"Error querying: {exc}")
             finally:

@@ -46,7 +46,7 @@ class ProviderTests(TestCase):
             graph = MagicMock()
             store = PassageStore(graph, space)
             session = graph.db_driver.session.return_value.__enter__.return_value
-            schema = session.run.call_args_list[2].args[0]
+            schema = next(call.args[0] for call in session.run.call_args_list if "CREATE VECTOR" in call.args[0])
             self.assertIn(f"ON c.{space.field} ", schema)
             self.assertIn(str(space.dimensions), schema)
             store.search([1.] * space.dimensions)

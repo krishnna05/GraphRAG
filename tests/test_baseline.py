@@ -15,4 +15,4 @@ class BaselineTests(TestCase):
         store.query_nodes_by_text.return_value = []
         result = run_attributed_graph_rag("missing", store, llm)
         self.assertFalse(result.sources)
-        llm.answer.assert_not_called()
+        llm.chat.assert_not_called()

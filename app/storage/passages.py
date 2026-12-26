@@ -7,22 +7,24 @@ from app.storage.neo4j_store import Neo4jGraphStore
 
 
 class PassageStore:
-    def __init__(self, graph: Neo4jGraphStore, space: Space = Space.OLLAMA):
+    def __init__(self, graph: Neo4jGraphStore, space: Space | None = Space.OLLAMA):
         self.space = space
         self.driver = graph.db_driver
         with self.driver.session() as session:
             for statement in (
                 "CREATE CONSTRAINT passage_id IF NOT EXISTS FOR (c:Chunk) REQUIRE c.chunk_id IS UNIQUE",
                 "CREATE CONSTRAINT document_id IF NOT EXISTS FOR (d:Document) REQUIRE d.document_id IS UNIQUE",
-                f"""CREATE VECTOR INDEX {space.index} IF NOT EXISTS
-                    FOR (c:Chunk) ON c.{space.field} OPTIONS {{indexConfig: {{
-                    `vector.dimensions`: {space.dimensions}, `vector.similarity_function`: 'cosine'}}}}""",
             ):
                 session.run(statement).consume()
             session.run(
                 "CREATE FULLTEXT INDEX chunk_text IF NOT EXISTS FOR (c:Chunk) ON EACH [c.text]"
             ).consume()
             session.run("CALL db.awaitIndex('chunk_text', 60)").consume()
+            if space is None:
+                return
+            session.run(f"""CREATE VECTOR INDEX {space.index} IF NOT EXISTS
+                    FOR (c:Chunk) ON c.{space.field} OPTIONS {{indexConfig: {{
+                    `vector.dimensions`: {space.dimensions}, `vector.similarity_function`: 'cosine'}}}}""").consume()
             session.run(f"CALL db.awaitIndex('{space.index}', 60)").consume()
 
     def save(self, passages):
@@ -30,7 +32,10 @@ class PassageStore:
             session.execute_write(self._write, passages)
 
     def _write(self, tx, passages):
-        field = self.space.field
+        vector_update = ""
+        if self.space:
+            field = self.space.field
+            vector_update = f"c.{field} = row.vector, c.{field}_model = $model,"
         nodes = [node for _, _, entities, _ in passages for node in entities]
         edges = [edge for _, _, _, links in passages for edge in links]
         Neo4jGraphStore._insert_nodes_tx(tx, nodes)
@@ -44,14 +49,14 @@ class PassageStore:
             MERGE (d:Document {{document_id: row.document_id}})
             SET d.name = row.document_name
             MERGE (c:Chunk {{chunk_id: row.chunk_id}})
-            SET c.text = row.text, c.{field} = row.vector, c.{field}_model = $model,
+            SET c.text = row.text, {vector_update}
                 c.start_offset = row.start, c.end_offset = row.end
             MERGE (d)-[:HAS_CHUNK]->(c)
             WITH c, row
             UNWIND row.keys AS entityKey
             MATCH (e:GraphNode {{entity_key: entityKey}})
             MERGE (c)-[:MENTIONS]->(e)
-        """, rows=rows, model=self.space.model).consume()
+        """, rows=rows, model=self.space.model if self.space else None).consume()
 
     def search(self, vector: list[float], limit: int = 6) -> list[dict]:
         if len(vector) != self.space.dimensions:

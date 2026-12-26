@@ -34,6 +34,9 @@ class SourceAttribution:
     score: float | None
     path_trace: List[str]
     citation_id: int
+    chunk_id: str
+    start: int
+    end: int
 
 @dataclass(frozen=True)
 class AttributedAnswer:

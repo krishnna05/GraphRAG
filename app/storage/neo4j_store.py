@@ -115,3 +115,16 @@ class Neo4jGraphStore:
             nodes = session.run("MATCH (n:GraphNode) RETURN count(n) AS cnt").single()["cnt"]
             edges = session.run("MATCH ()-[r:LINKED_TO]->() RETURN count(r) AS cnt").single()["cnt"]
             return {"nodes": nodes, "edges": edges}
+
+    def fetch_passages(self, entity_keys: list[str]) -> list[dict]:
+        """Resolve graph matches to original documents, prioritizing seed entities."""
+        with self.db_driver.session() as session:
+            return session.run("""
+                UNWIND range(0, size($keys)-1) AS priority
+                MATCH (n:GraphNode {entity_key: $keys[priority]})<-[:MENTIONS]-(c:Chunk)
+                      <-[:HAS_CHUNK]-(d:Document)
+                WITH c, d, min(priority) AS best
+                RETURN c.chunk_id AS name, c.text AS chunk, c.start_offset AS offset,
+                       [d.name] AS sources, [$keys[best]] AS path
+                ORDER BY best, offset, name LIMIT 24
+            """, keys=entity_keys).data()

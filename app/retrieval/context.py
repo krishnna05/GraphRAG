@@ -7,7 +7,7 @@ def build_context(rows: list[dict], max_bytes: int = 6400, limit: int = 8):
     for row in rows:
         if len(lines) == limit:
             break
-        evidence = row["chunk"] if "offset" in row else f"{row['name']} - {row['summary']}"
+        evidence = row["chunk"]
         key = evidence.strip()
         if not key or key in seen:
             continue
