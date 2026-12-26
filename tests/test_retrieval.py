@@ -3,6 +3,7 @@ from unittest import TestCase, skipUnless
 from unittest.mock import Mock, patch
 
 from app.ingestion.pipeline import index_document
+from app.models import GraphNode, GraphEdge
 from app.retrieval.pipeline import run_attributed_graph_rag
 from app.services.embeddings import DIMENSIONS, OllamaEmbeddings
 from app.storage.neo4j_store import Neo4jGraphStore
@@ -49,8 +50,31 @@ class RetrievalTests(TestCase):
         graph = Neo4jGraphStore(os.environ["TEST_NEO4J_URI"], "neo4j", os.environ["TEST_NEO4J_PASSWORD"])
         self.addCleanup(graph.shutdown)
         store = PassageStore(graph)
-        self.llm.extract_graph_elements.return_value = ([], [])
+        def node(key):
+            return GraphNode(key, key, "CONCEPT", key, "Fixture", key)
+
+        def link(a, b):
+            return GraphEdge(a, b, a, b, "USES", "test", "Fixture")
+
+        self.llm.extract_graph_elements.return_value = (
+            [node("alpha"), node("bridge"), node("omega")],
+            [link("alpha", "bridge"), link("bridge", "omega")],
+        )
         for _ in range(2):
             index_document(store, self.llm, "model", "Fixture", "Test passage", embeddings=self.encoder)
         hits = store.search([1.] * DIMENSIONS)
-        self.assertEqual([h["chunk"] for h in hits], ["Test passage"])
+        self.assertEqual(sum(h["chunk"] == "Test passage" for h in hits), 1)
+        self.llm.extract_graph_elements.return_value = ([node("alpha")], [])
+        index_document(store, self.llm, "model", "Start", "Zetaseed", embeddings=self.encoder)
+        self.llm.extract_graph_elements.return_value = ([node("omega")], [])
+        index_document(store, self.llm, "model", "End", "Final evidence", embeddings=self.encoder)
+        seed, = store.fulltext('Zetaseed:* "')
+        paths = store.expand([seed["name"]])
+        end = next(row for row in paths if row["chunk"] == "Final evidence")
+        self.assertEqual(end["path"], ["alpha -USES-> bridge", "bridge -USES-> omega"])
+        self.llm.answer.return_value = "Example [1]"
+        result = run_attributed_graph_rag(
+            "Zetaseed", graph, self.llm, embeddings=self.encoder, hybrid=True
+        )
+        self.assertTrue(result.sources)
+        self.assertIn("Graph path:", self.llm.answer.call_args.args[1])

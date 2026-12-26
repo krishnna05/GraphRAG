@@ -33,10 +33,13 @@ def main() -> None:
         db_pass = st.sidebar.text_input("Neo4j Password", type="password")
     model_choice = st.sidebar.selectbox(f"Inference model ({LLM_PROVIDER})", AVAILABLE_MODELS, index=AVAILABLE_MODELS.index(DEFAULT_MODEL) if DEFAULT_MODEL in AVAILABLE_MODELS else 0)
 
-    semantic = st.sidebar.toggle(
-        "Semantic search", value=EMBEDDING_PROVIDER == "local",
-        help="Use Neo4j vector search for ingestion and queries. Requires Neo4j 2026.01+.",
+    mode = st.sidebar.selectbox(
+        "Retrieval mode", ["Hybrid", "Vector", "Graph"],
+        index=0 if EMBEDDING_PROVIDER == "local" else 2,
+        help="Hybrid combines vector similarity, keyword search and graph paths. "
+             "Vector and Hybrid share indexed passages. Graph uses entity matching only.",
     )
+    semantic = mode != "Graph"
     if semantic:
         model_label = "MiniLM (CPU)" if EMBEDDING_PROVIDER == "local" else "EmbeddingGemma (Ollama)"
         st.sidebar.caption(f"{model_label}. Re-index documents when switching embedding models.")
@@ -117,7 +120,7 @@ def main() -> None:
                     store = Neo4jGraphStore(db_uri, db_user, db_pass)
                     rag_result = run_attributed_graph_rag(
                         user_query, store, language_service(), model_choice,
-                        embeddings=embedding_service() if semantic else None,
+                        embeddings=embedding_service() if semantic else None, hybrid=mode == "Hybrid",
                     )
                 st.subheader("🔬 Path Traversals & Trace Logs")
                 for step in rag_result.execution_steps:

@@ -1,5 +1,6 @@
 """Neo4j storage for passages and their extracted graph."""
 from dataclasses import asdict
+import re
 
 from app.services.embeddings import Space
 from app.storage.neo4j_store import Neo4jGraphStore
@@ -18,6 +19,10 @@ class PassageStore:
                     `vector.dimensions`: {space.dimensions}, `vector.similarity_function`: 'cosine'}}}}""",
             ):
                 session.run(statement).consume()
+            session.run(
+                "CREATE FULLTEXT INDEX chunk_text IF NOT EXISTS FOR (c:Chunk) ON EACH [c.text]"
+            ).consume()
+            session.run("CALL db.awaitIndex('chunk_text', 60)").consume()
             session.run(f"CALL db.awaitIndex('{space.index}', 60)").consume()
 
     def save(self, passages):
@@ -64,3 +69,43 @@ class PassageStore:
                        [d.name] AS sources, c.start_offset AS offset, score
                 ORDER BY score DESC, name
             """, vector=vector, limit=limit).data()
+
+    def fulltext(self, question: str, limit: int = 20) -> list[dict]:
+        # Quote individual terms so user input cannot supply Lucene operators.
+        terms = list(dict.fromkeys(re.findall(r"\w+", question.casefold())))[:32]
+        if not terms:
+            return []
+        query = " OR ".join(f'"{term[:100]}"' for term in terms)
+        with self.driver.session() as session:
+            return session.run(f"""
+                CALL db.index.fulltext.queryNodes('chunk_text', $terms)
+                YIELD node AS c, score AS relevance
+                WHERE c.{self.space.field} IS NOT NULL
+                MATCH (d:Document)-[:HAS_CHUNK]->(c)
+                RETURN c.chunk_id AS name, c.text AS chunk, [d.name] AS sources,
+                       c.start_offset AS offset, relevance
+                ORDER BY relevance DESC, name LIMIT $limit
+            """, terms=query, limit=limit).data()
+
+    def expand(self, seeds: list[str], limit: int = 20) -> list[dict]:
+        """Prefer shorter paths, then higher-ranked seeds. Keep one path per chunk."""
+        with self.driver.session() as session:
+            return session.run(f"""
+                UNWIND range(0, size($seeds)-1) AS priority
+                MATCH (seed:Chunk {{chunk_id: $seeds[priority]}})-[:MENTIONS]->(root:GraphNode)
+                CALL (root) {{
+                    MATCH p=(root)-[:LINKED_TO*1..2]-(target:GraphNode)
+                    WHERE target <> root
+                    RETURN p, target LIMIT 50
+                }}
+                MATCH (target)<-[:MENTIONS]-(c:Chunk)<-[:HAS_CHUNK]-(d:Document)
+                WHERE c.{self.space.field} IS NOT NULL AND c.chunk_id <> $seeds[priority]
+                WITH c, d, priority, length(p) AS hops,
+                     [r IN relationships(p) |
+                        startNode(r).name + ' -' + r.type + '-> ' + endNode(r).name] AS route
+                ORDER BY hops, priority, route
+                WITH c, d, head(collect({{hops: hops, priority: priority, route: route}})) AS best
+                RETURN c.chunk_id AS name, c.text AS chunk, [d.name] AS sources,
+                       c.start_offset AS offset, best.route AS path
+                ORDER BY best.hops, best.priority, name LIMIT $limit
+            """, seeds=seeds, limit=limit).data()
