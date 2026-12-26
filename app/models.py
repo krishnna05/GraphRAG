@@ -31,8 +31,9 @@ class SourceAttribution:
     claim_text: str
     doc_source: str
     reference_text: str
-    score: float
+    score: float | None
     path_trace: List[str]
+    citation_id: int
 
 @dataclass(frozen=True)
 class AttributedAnswer:

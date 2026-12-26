@@ -18,7 +18,7 @@ services:
     volumes:
       - ollama_data:/root/.ollama
     entrypoint: ["/bin/sh", "-c"]
-    command: ["ollama serve & sleep 5 && ollama pull llama3.2 && wait"]
+    command: ["ollama serve & sleep 5 && ollama pull llama3.2 && ollama pull embeddinggemma && wait"]
 
   streamlit:
     platform: linux/amd64

@@ -84,7 +84,7 @@ class Neo4jGraphStore:
                    OR toLower(n.summary) CONTAINS toLower($search)
                 RETURN n.entity_key AS entity_key,
                        n.name AS name,
-                       n.summary AS description,
+                       n.summary AS summary,
                        n.origin_documents AS sources,
                        n.text_snippet AS chunk,
                        n.category AS type
@@ -97,7 +97,7 @@ class Neo4jGraphStore:
     def fetch_hops_context(self, start_entity_key: str, depth: int = 2) -> List[Dict]:
         depth = max(1, min(depth, 4))
         query = f"""
-            MATCH path = (root:GraphNode {{entity_key: $entity_key}})-[*1..{depth}]-(neighbor:GraphNode)
+            MATCH path = (root:GraphNode {{entity_key: $entity_key}})-[:LINKED_TO*1..{depth}]-(neighbor:GraphNode)
             RETURN DISTINCT neighbor.entity_key AS entity_key,
                    neighbor.name AS name,
                    neighbor.summary AS summary,

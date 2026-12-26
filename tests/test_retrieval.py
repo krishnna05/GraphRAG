@@ -1,0 +1,55 @@
+import os
+from unittest import TestCase, skipUnless
+from unittest.mock import Mock, patch
+
+from app.ingestion.pipeline import index_document
+from app.retrieval.pipeline import run_attributed_graph_rag
+from app.services.embeddings import DIMENSIONS
+from app.storage.neo4j_store import Neo4jGraphStore
+from app.storage.passages import PassageStore
+
+
+class RetrievalTests(TestCase):
+    def setUp(self):
+        self.llm = Mock()
+        self.llm.client.embed.return_value.embeddings = [[1.] * DIMENSIONS]
+        self.graph = Mock()
+
+    def test_isolated_entity(self):
+        self.graph.query_nodes_by_text.return_value = [
+            dict(entity_key="task", name="Task", summary="An assigned item")
+        ]
+        self.graph.fetch_hops_context.return_value = []
+        self.llm.answer.return_value = "An assigned item [1]"
+        run_attributed_graph_rag("Task", self.graph, self.llm)
+        self.assertIn("An assigned item", self.llm.answer.call_args.args[1])
+
+    @patch("app.retrieval.pipeline.PassageStore")
+    def test_semantic_citations(self, store):
+        store.return_value.search.return_value = [
+            dict(chunk=text, offset=12, score=0.8, sources=["Doc"]) for text in ("one", "two")
+        ]
+        self.llm.answer.return_value = "Answer [2]"
+        result = run_attributed_graph_rag("Question", self.graph, self.llm, semantic=True)
+        source, = result.sources
+        self.assertEqual((source.citation_id, source.reference_text, source.score), (2, "two", 0.8))
+        self.llm.answer.return_value = "Answer [99]"
+        result = run_attributed_graph_rag("Question", self.graph, self.llm, semantic=True)
+        self.assertNotIn("[99]", result.content)
+
+    def test_extraction_failure_does_not_write(self):
+        self.llm.extract_graph_elements.side_effect = ValueError("bad extraction")
+        with self.assertRaisesRegex(ValueError, "bad extraction"):
+            index_document(self.graph, self.llm, "model", "Doc", "Example")
+        self.graph.save.assert_not_called()
+
+    @skipUnless(os.getenv("TEST_NEO4J_URI"), "Requires a disposable Neo4j 2026.01+ instance")
+    def test_live_vector_round_trip(self):
+        graph = Neo4jGraphStore(os.environ["TEST_NEO4J_URI"], "neo4j", os.environ["TEST_NEO4J_PASSWORD"])
+        self.addCleanup(graph.shutdown)
+        store = PassageStore(graph)
+        self.llm.extract_graph_elements.return_value = ([], [])
+        for _ in range(2):
+            index_document(store, self.llm, "model", "Fixture", "Test passage")
+        hits = store.search([1.] * DIMENSIONS)
+        self.assertEqual([h["chunk"] for h in hits], ["Test passage"])

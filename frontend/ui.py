@@ -1,4 +1,6 @@
 import streamlit as st
+from app.ingestion.pipeline import index_document
+from app.storage.passages import PassageStore
 
 from app.config import AVAILABLE_MODELS, DEFAULT_MODEL, NEO4J_PASSWORD, NEO4J_URI, NEO4J_USER, OLLAMA_HOST
 from app.storage.neo4j_store import Neo4jGraphStore
@@ -30,6 +32,13 @@ def main() -> None:
         db_user = st.sidebar.text_input("Neo4j Username", NEO4J_USER)
         db_pass = st.sidebar.text_input("Neo4j Password", type="password")
     model_choice = st.sidebar.selectbox("Local Inference Model", AVAILABLE_MODELS, index=AVAILABLE_MODELS.index(DEFAULT_MODEL) if DEFAULT_MODEL in AVAILABLE_MODELS else 0)
+
+    semantic = st.sidebar.toggle(
+        "Semantic search", value=False,
+        help="Use Neo4j vector search for ingestion and queries. Requires embeddinggemma on Ollama and Neo4j 2026.01+.",
+    )
+    if semantic:
+        st.sidebar.caption("Re-ingest older documents in this mode to index their passages.")
 
     if "has_nodes" not in st.session_state:
         st.session_state.has_nodes = False
@@ -63,16 +72,20 @@ def main() -> None:
                 with st.spinner("Extracting elements and relationships using LLM..."):
                     store = Neo4jGraphStore(db_uri, db_user, db_pass)
                     llm = OllamaService(OLLAMA_HOST)
-                    nodes, edges = llm.extract_graph_elements(document_payload, user_doc_name, model_choice)
-                    store.insert_nodes(nodes)
-                    store.insert_edges(edges)
-                st.success(f"Successfully loaded {len(nodes)} entities and {len(edges)} relationships.")
-                with st.expander("Ingested Entities Details"):
-                    for node in nodes:
-                        st.write(f"🔹 **{node.display_name}** ({node.category}): {node.summary}")
-                with st.expander("Ingested Relationships Details"):
-                    for edge in edges:
-                        st.write(f"🔗 {edge.source_name} --[{edge.edge_type}]--> {edge.target_name}: {edge.context}")
+                    if semantic:
+                        count = index_document(PassageStore(store), llm, model_choice, user_doc_name, document_payload)
+                        st.success(f"Indexed {count} passages and their extracted graph.")
+                    else:
+                        nodes, edges = llm.extract_graph_elements(document_payload, user_doc_name, model_choice)
+                        store.insert_nodes(nodes)
+                        store.insert_edges(edges)
+                        st.success(f"Successfully loaded {len(nodes)} entities and {len(edges)} relationships.")
+                        with st.expander("Ingested Entities Details"):
+                            for node in nodes:
+                                st.write(f"🔹 **{node.display_name}** ({node.category}): {node.summary}")
+                        with st.expander("Ingested Relationships Details"):
+                            for edge in edges:
+                                st.write(f"🔗 {edge.source_name} --[{edge.edge_type}]--> {edge.target_name}: {edge.context}")
                 st.session_state.has_nodes = True
                 if user_doc_name not in st.session_state.processed_docs:
                     st.session_state.processed_docs.append(user_doc_name)
@@ -95,7 +108,9 @@ def main() -> None:
             try:
                 with st.spinner("Traversing graph and resolving query..."):
                     store = Neo4jGraphStore(db_uri, db_user, db_pass)
-                    rag_result = run_attributed_graph_rag(user_query, store, OllamaService(OLLAMA_HOST), model_choice)
+                    rag_result = run_attributed_graph_rag(
+                        user_query, store, OllamaService(OLLAMA_HOST), model_choice, semantic=semantic
+                    )
                 st.subheader("🔬 Path Traversals & Trace Logs")
                 for step in rag_result.execution_steps:
                     st.text(step)
@@ -103,8 +118,10 @@ def main() -> None:
                 st.write(rag_result.content)
                 st.subheader("📚 Source Attributions")
                 if rag_result.sources:
-                    for idx, source in enumerate(rag_result.sources):
-                        with st.expander(f"Source [{idx + 1}]: {source.doc_source}"):
+                    for source in rag_result.sources:
+                        with st.expander(f"Source [{source.citation_id}]: {source.doc_source}"):
+                            if source.score is not None:
+                                st.caption(f"Vector similarity {source.score:.3f}")
                             st.write(f"**Document Name:** {source.doc_source}")
                             st.write(f"**Context Text:** {source.reference_text}")
                             st.write(f"**Reasoning Trace:** {' ➔ '.join(source.path_trace)}")
