@@ -1,6 +1,6 @@
 from typing import Dict, List
 from neo4j import GraphDatabase
-from models import GraphEdge, GraphNode
+from app.models import GraphEdge, GraphNode
 
 class Neo4jGraphStore:
     """Encapsulates Neo4j schema, writes, retrieval and graph traversal."""

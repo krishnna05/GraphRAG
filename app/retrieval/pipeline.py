@@ -1,7 +1,7 @@
 import re
-from graph import Neo4jGraphStore
-from llm import OllamaService
-from models import AttributedAnswer, SourceAttribution
+from app.storage.neo4j_store import Neo4jGraphStore
+from app.services.llm import OllamaService
+from app.models import AttributedAnswer, SourceAttribution
 
 
 def run_attributed_graph_rag(user_query: str, graph_store: Neo4jGraphStore, llm: OllamaService, model_name: str = "llama3.2") -> AttributedAnswer:

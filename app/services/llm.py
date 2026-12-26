@@ -3,7 +3,7 @@ from typing import Any, Dict, List, Tuple
 from urllib.parse import urlsplit
 
 from ollama import Client as OllamaClient
-from models import GraphEdge, GraphNode, normalize_entity_name
+from app.models import GraphEdge, GraphNode, normalize_entity_name
 
 
 def _parse_json_object(content: str, model_name: str) -> Dict[str, Any]:
