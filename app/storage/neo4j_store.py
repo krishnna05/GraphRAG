@@ -1,6 +1,10 @@
 from typing import Dict, List
+
 from neo4j import GraphDatabase
+
 from app.models import GraphEdge, GraphNode
+from app.storage.lexical import lucene_terms
+
 
 class Neo4jGraphStore:
     """Encapsulates Neo4j schema, writes, retrieval and graph traversal."""
@@ -26,6 +30,12 @@ class Neo4jGraphStore:
                 FOR (n:GraphNode) ON (n.name)
                 """
             )
+
+            session.run(
+                "CREATE FULLTEXT INDEX graph_entity_names IF NOT EXISTS "
+                "FOR (n:GraphNode) ON EACH [n.name]"
+            ).consume()
+            session.run("CALL db.awaitIndex('graph_entity_names', 60)").consume()
 
     def reset_database(self) -> None:
         with self.db_driver.session() as session:
@@ -76,23 +86,16 @@ class Neo4jGraphStore:
         )
 
     def query_nodes_by_text(self, text_query: str) -> List[Dict]:
+        terms = lucene_terms(text_query)
+        if not terms:
+            return []
         with self.db_driver.session() as session:
-            cursor = session.run(
-                """
-                MATCH (n:GraphNode)
-                WHERE toLower(n.name) CONTAINS toLower($search)
-                   OR toLower(n.summary) CONTAINS toLower($search)
-                RETURN n.entity_key AS entity_key,
-                       n.name AS name,
-                       n.summary AS summary,
-                       n.origin_documents AS sources,
-                       n.text_snippet AS chunk,
-                       n.category AS type
-                LIMIT 12
-                """,
-                search=text_query,
-            )
-            return [dict(record) for record in cursor]
+            return session.run("""
+                CALL db.index.fulltext.queryNodes('graph_entity_names', $terms)
+                YIELD node AS n, score
+                RETURN n.entity_key AS entity_key, n.name AS name, score
+                ORDER BY score DESC, entity_key LIMIT 12
+            """, terms=terms).data()
 
     def fetch_hops_context(self, start_entity_key: str, depth: int = 2) -> List[Dict]:
         depth = max(1, min(depth, 4))
@@ -104,7 +107,7 @@ class Neo4jGraphStore:
                    neighbor.origin_documents AS sources,
                    neighbor.text_snippet AS chunk,
                    [rel IN relationships(path) | rel.context] AS path_contexts
-            LIMIT 25
+            ORDER BY size(path_contexts), entity_key, path_contexts LIMIT 25
         """
         with self.db_driver.session() as session:
             cursor = session.run(query, entity_key=start_entity_key)

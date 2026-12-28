@@ -1,0 +1,6579 @@
+{
+  "split": "test",
+  "cutoff": 5,
+  "documents": 25,
+  "questions": 80,
+  "repeats": 3,
+  "neo4j": "neo4j:2026.08.1-community",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "python": "3.13.5",
+  "os": "Windows",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "onnxruntime": "1.23.2",
+  "threads": 2,
+  "dataset_sha256": "9870ce2aed7a12ded4d3990d9940fc0b18bacf7232ff4a3d14ca016dbbf6529f",
+  "summary": {
+    "graph": {
+      "answerable": 68,
+      "negative": 12,
+      "negative_with_hits": 9,
+      "p50_ms": 19.253,
+      "p95_ms": 51.131,
+      "recall": 0.91912,
+      "precision": 0.26471,
+      "mrr": 0.6875,
+      "ndcg": 0.73292,
+      "all_evidence": 0.91176
+    },
+    "fulltext": {
+      "answerable": 68,
+      "negative": 12,
+      "negative_with_hits": 11,
+      "p50_ms": 7.919,
+      "p95_ms": 19.299,
+      "recall": 0.91176,
+      "precision": 0.25588,
+      "mrr": 0.73039,
+      "ndcg": 0.75465,
+      "all_evidence": 0.86765
+    },
+    "vector": {
+      "answerable": 68,
+      "negative": 12,
+      "negative_with_hits": 12,
+      "p50_ms": 17.66,
+      "p95_ms": 25.739,
+      "recall": 0.98529,
+      "precision": 0.27647,
+      "mrr": 0.96446,
+      "ndcg": 0.94802,
+      "all_evidence": 0.97059
+    },
+    "hybrid": {
+      "answerable": 68,
+      "negative": 12,
+      "negative_with_hits": 12,
+      "p50_ms": 37.775,
+      "p95_ms": 76.781,
+      "recall": 0.95588,
+      "precision": 0.27059,
+      "mrr": 0.7451,
+      "ndcg": 0.79148,
+      "all_evidence": 0.94118
+    }
+  },
+  "categories": {
+    "graph": {
+      "cross_document": {
+        "answerable": 12,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 24.413,
+        "p95_ms": 42.899,
+        "recall": 0.95833,
+        "precision": 0.38333,
+        "mrr": 0.79167,
+        "ndcg": 0.76931,
+        "all_evidence": 0.91667
+      },
+      "direct": {
+        "answerable": 20,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 24.754,
+        "p95_ms": 67.84,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 0.725,
+        "ndcg": 0.79701,
+        "all_evidence": 1
+      },
+      "multi_hop": {
+        "answerable": 16,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 21.932,
+        "p95_ms": 46.923,
+        "recall": 1.0,
+        "precision": 0.4,
+        "mrr": 0.8125,
+        "ndcg": 0.84735,
+        "all_evidence": 1
+      },
+      "negative": {
+        "answerable": 0,
+        "negative": 12,
+        "negative_with_hits": 9,
+        "p50_ms": 16.45,
+        "p95_ms": 24.021
+      },
+      "paraphrase": {
+        "answerable": 20,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 15.598,
+        "p95_ms": 52.008,
+        "recall": 0.75,
+        "precision": 0.15,
+        "mrr": 0.4875,
+        "ndcg": 0.55545,
+        "all_evidence": 0.75
+      }
+    },
+    "fulltext": {
+      "cross_document": {
+        "answerable": 12,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 7.07,
+        "p95_ms": 17.212,
+        "recall": 0.95833,
+        "precision": 0.38333,
+        "mrr": 0.77778,
+        "ndcg": 0.79329,
+        "all_evidence": 0.91667
+      },
+      "direct": {
+        "answerable": 20,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 9.708,
+        "p95_ms": 20.37,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 0.79167,
+        "ndcg": 0.84583,
+        "all_evidence": 1
+      },
+      "multi_hop": {
+        "answerable": 16,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 8.365,
+        "p95_ms": 22.49,
+        "recall": 0.84375,
+        "precision": 0.3375,
+        "mrr": 0.84375,
+        "ndcg": 0.77275,
+        "all_evidence": 0.6875
+      },
+      "negative": {
+        "answerable": 0,
+        "negative": 12,
+        "negative_with_hits": 11,
+        "p50_ms": 7.941,
+        "p95_ms": 11.155
+      },
+      "paraphrase": {
+        "answerable": 20,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 7.301,
+        "p95_ms": 14.884,
+        "recall": 0.85,
+        "precision": 0.17,
+        "mrr": 0.55,
+        "ndcg": 0.6258,
+        "all_evidence": 0.85
+      }
+    },
+    "vector": {
+      "cross_document": {
+        "answerable": 12,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 18.455,
+        "p95_ms": 31.055,
+        "recall": 0.95833,
+        "precision": 0.38333,
+        "mrr": 0.95833,
+        "ndcg": 0.89499,
+        "all_evidence": 0.91667
+      },
+      "direct": {
+        "answerable": 20,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 17.189,
+        "p95_ms": 29.062,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "all_evidence": 1
+      },
+      "multi_hop": {
+        "answerable": 16,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 18.264,
+        "p95_ms": 24.612,
+        "recall": 0.96875,
+        "precision": 0.3875,
+        "mrr": 0.92708,
+        "ndcg": 0.89341,
+        "all_evidence": 0.9375
+      },
+      "negative": {
+        "answerable": 0,
+        "negative": 12,
+        "negative_with_hits": 12,
+        "p50_ms": 16.981,
+        "p95_ms": 22.605
+      },
+      "paraphrase": {
+        "answerable": 20,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 17.421,
+        "p95_ms": 26.454,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 0.9625,
+        "ndcg": 0.97153,
+        "all_evidence": 1
+      }
+    },
+    "hybrid": {
+      "cross_document": {
+        "answerable": 12,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 35.406,
+        "p95_ms": 53.334,
+        "recall": 1.0,
+        "precision": 0.4,
+        "mrr": 0.80556,
+        "ndcg": 0.83681,
+        "all_evidence": 1
+      },
+      "direct": {
+        "answerable": 20,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 39.108,
+        "p95_ms": 97.287,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 0.725,
+        "ndcg": 0.79701,
+        "all_evidence": 1
+      },
+      "multi_hop": {
+        "answerable": 16,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 39.471,
+        "p95_ms": 69.536,
+        "recall": 0.9375,
+        "precision": 0.375,
+        "mrr": 0.79688,
+        "ndcg": 0.81198,
+        "all_evidence": 0.875
+      },
+      "negative": {
+        "answerable": 0,
+        "negative": 12,
+        "negative_with_hits": 12,
+        "p50_ms": 37.322,
+        "p95_ms": 53.92
+      },
+      "paraphrase": {
+        "answerable": 20,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 35.529,
+        "p95_ms": 76.905,
+        "recall": 0.9,
+        "precision": 0.18,
+        "mrr": 0.6875,
+        "ndcg": 0.74236,
+        "all_evidence": 0.9
+      }
+    }
+  },
+  "results": {
+    "graph": [
+      {
+        "question": "Which index serves catalog search?",
+        "category": "direct",
+        "gold": [
+          "search-1"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "search-4"
+        ],
+        "ms": [
+          194.897,
+          68.173,
+          50.336
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does product lookup get its records?",
+        "category": "paraphrase",
+        "gold": [
+          "search-1"
+        ],
+        "ranked": [],
+        "ms": [
+          13.345,
+          12.684,
+          12.446
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is the Iris index refreshed?",
+        "category": "direct",
+        "gold": [
+          "search-2"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "search-4"
+        ],
+        "ms": [
+          33.995,
+          38.991,
+          49.183
+        ],
+        "stable": true
+      },
+      {
+        "question": "What syncs Iris and at what interval?",
+        "category": "paraphrase",
+        "gold": [
+          "search-2"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "search-4"
+        ],
+        "ms": [
+          54.188,
+          42.346,
+          41.565
+        ],
+        "stable": true
+      },
+      {
+        "question": "What input does the Finch importer consume?",
+        "category": "direct",
+        "gold": [
+          "search-3"
+        ],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "search-1",
+          "search-4",
+          "search-5"
+        ],
+        "ms": [
+          47.559,
+          35.86,
+          38.661
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which upstream data stream supplies Finch?",
+        "category": "paraphrase",
+        "gold": [
+          "search-3"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "search-2",
+          "search-3",
+          "usage-5"
+        ],
+        "ms": [
+          41.065,
+          52.008,
+          38.344
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who maintains the Orchid feed?",
+        "category": "direct",
+        "gold": [
+          "search-4"
+        ],
+        "ranked": [
+          "search-3",
+          "search-4",
+          "search-2",
+          "search-5",
+          "search-1"
+        ],
+        "ms": [
+          25.281,
+          33.072,
+          30.959
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which group looks after Orchid data?",
+        "category": "paraphrase",
+        "gold": [
+          "search-4"
+        ],
+        "ranked": [
+          "search-3",
+          "search-4",
+          "search-2",
+          "search-5",
+          "search-1"
+        ],
+        "ms": [
+          26.528,
+          24.919,
+          32.13
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I contact the Inventory team urgently?",
+        "category": "direct",
+        "gold": [
+          "search-5"
+        ],
+        "ranked": [
+          "search-4",
+          "search-5",
+          "usage-5",
+          "usage-4",
+          "alerts-4"
+        ],
+        "ms": [
+          432.401,
+          55.752,
+          67.84
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should an emergency for inventory staff go?",
+        "category": "paraphrase",
+        "gold": [
+          "search-5"
+        ],
+        "ranked": [
+          "search-4",
+          "search-5",
+          "search-3",
+          "search-2"
+        ],
+        "ms": [
+          42.335,
+          43.926,
+          57.143
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which importer updates the index used for catalog search?",
+        "category": "multi_hop",
+        "gold": [
+          "search-1",
+          "search-2"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "search-4",
+          "search-5"
+        ],
+        "ms": [
+          59.273,
+          61.246,
+          46.923
+        ],
+        "stable": true
+      },
+      {
+        "question": "What feed supplies the process refreshing Iris?",
+        "category": "multi_hop",
+        "gold": [
+          "search-2",
+          "search-3"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "search-4",
+          "search-5"
+        ],
+        "ms": [
+          45.606,
+          33.577,
+          40.566
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who maintains the input to Finch?",
+        "category": "multi_hop",
+        "gold": [
+          "search-3",
+          "search-4"
+        ],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "search-1",
+          "search-4",
+          "search-5"
+        ],
+        "ms": [
+          38.917,
+          28.984,
+          32.241
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I escalate to the Orchid maintainer?",
+        "category": "multi_hop",
+        "gold": [
+          "search-4",
+          "search-5"
+        ],
+        "ranked": [
+          "search-3",
+          "search-4",
+          "search-2",
+          "search-5",
+          "search-1"
+        ],
+        "ms": [
+          30.514,
+          27.295,
+          28.317
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which index serves product lookup and who owns Orchid?",
+        "category": "cross_document",
+        "gold": [
+          "search-1",
+          "search-4"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "search-4",
+          "search-5"
+        ],
+        "ms": [
+          33.512,
+          33.161,
+          31.661
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is Iris updated and how is Inventory paged?",
+        "category": "cross_document",
+        "gold": [
+          "search-2",
+          "search-5"
+        ],
+        "ranked": [
+          "search-4",
+          "search-5",
+          "search-1",
+          "search-2",
+          "search-3"
+        ],
+        "ms": [
+          25.41,
+          29.48,
+          25.233
+        ],
+        "stable": true
+      },
+      {
+        "question": "What format does Finch read and where does Inventory take escalations?",
+        "category": "cross_document",
+        "gold": [
+          "search-3",
+          "search-5"
+        ],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "search-4",
+          "search-5",
+          "search-1"
+        ],
+        "ms": [
+          89.595,
+          27.427,
+          24.413
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many products are indexed?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [],
+        "ms": [
+          5.593,
+          5.392,
+          6.658
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Finch retry limit?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "search-1",
+          "search-4",
+          "search-5"
+        ],
+        "ms": [
+          17.61,
+          18.101,
+          19.13
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which region hosts Orchid?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-3",
+          "search-4",
+          "search-2",
+          "search-5",
+          "search-1"
+        ],
+        "ms": [
+          17.208,
+          19.923,
+          19.356
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue receives service alerts?",
+        "category": "direct",
+        "gold": [
+          "alerts-1"
+        ],
+        "ranked": [
+          "alerts-1",
+          "export-2",
+          "export-1",
+          "alerts-2",
+          "alerts-3"
+        ],
+        "ms": [
+          30.471,
+          30.055,
+          30.534
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are outage notifications buffered?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-1"
+        ],
+        "ranked": [],
+        "ms": [
+          7.348,
+          10.723,
+          12.559
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the batch size for the Indigo queue?",
+        "category": "direct",
+        "gold": [
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-2",
+          "alerts-1",
+          "export-2",
+          "export-1",
+          "alerts-3"
+        ],
+        "ms": [
+          31.276,
+          36.664,
+          51.131
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which consumer picks up Indigo messages?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-2",
+          "alerts-1",
+          "alerts-3",
+          "alerts-4"
+        ],
+        "ms": [
+          17.279,
+          16.526,
+          20.086
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway does the Heron worker call?",
+        "category": "direct",
+        "gold": [
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-2",
+          "alerts-3",
+          "alerts-4",
+          "backup-2",
+          "backup-3"
+        ],
+        "ms": [
+          33.257,
+          36.322,
+          35.347
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Heron forward its messages?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-2",
+          "alerts-3",
+          "alerts-4",
+          "alerts-1",
+          "alerts-5"
+        ],
+        "ms": [
+          20.242,
+          15.928,
+          15.478
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the Echo gateway?",
+        "category": "direct",
+        "gold": [
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-5",
+          "alerts-1"
+        ],
+        "ms": [
+          17.969,
+          22.588,
+          16.562
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who is accountable for Echo delivery infrastructure?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-5",
+          "alerts-1"
+        ],
+        "ms": [
+          19.713,
+          17.28,
+          17.803
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the Messaging team after hours?",
+        "category": "direct",
+        "gold": [
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-5",
+          "usage-5",
+          "usage-4",
+          "search-4"
+        ],
+        "ms": [
+          36.277,
+          35.519,
+          30.716
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should overnight messaging incidents be reported?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-5",
+          "alerts-3",
+          "alerts-2"
+        ],
+        "ms": [
+          28.691,
+          30.254,
+          17.808
+        ],
+        "stable": true
+      },
+      {
+        "question": "What batch size is used to drain service alerts?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-1",
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-2",
+          "alerts-3"
+        ],
+        "ms": [
+          17.02,
+          19.722,
+          16.628
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway receives messages from the consumer of Indigo?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-2",
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-1",
+          "alerts-5"
+        ],
+        "ms": [
+          39.351,
+          23.077,
+          22.558
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which team owns the gateway used by Heron?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-3",
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "usage-5",
+          "usage-4"
+        ],
+        "ms": [
+          32.282,
+          29.81,
+          31.3
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I call the Echo owner overnight?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-4",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-5",
+          "alerts-1"
+        ],
+        "ms": [
+          17.628,
+          17.572,
+          16.351
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue buffers alerts and who owns Echo?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-1",
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-1",
+          "export-2",
+          "export-1"
+        ],
+        "ms": [
+          33.412,
+          42.899,
+          28.699
+        ],
+        "stable": true
+      },
+      {
+        "question": "How big are Indigo batches and how is Messaging contacted?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-2",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-2",
+          "alerts-1",
+          "alerts-4",
+          "alerts-5",
+          "alerts-3"
+        ],
+        "ms": [
+          21.045,
+          26.852,
+          19.6
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway does Heron call and how is Messaging paged?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-3",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-5",
+          "alerts-1"
+        ],
+        "ms": [
+          25.129,
+          22.475,
+          24.113
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the maximum alert payload?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [],
+        "ms": [
+          5.071,
+          4.567,
+          5.775
+        ],
+        "stable": true
+      },
+      {
+        "question": "When does Indigo discard expired alerts?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-2",
+          "alerts-1",
+          "alerts-3",
+          "alerts-4"
+        ],
+        "ms": [
+          25.957,
+          22.102,
+          23.585
+        ],
+        "stable": true
+      },
+      {
+        "question": "Does Echo support SMS?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-5",
+          "alerts-1"
+        ],
+        "ms": [
+          24.021,
+          16.45,
+          15.466
+        ],
+        "stable": true
+      },
+      {
+        "question": "When does the nightly backup start?",
+        "category": "direct",
+        "gold": [
+          "backup-1"
+        ],
+        "ranked": [
+          "backup-1",
+          "backup-2",
+          "backup-3"
+        ],
+        "ms": [
+          15.564,
+          15.065,
+          18.191
+        ],
+        "stable": true
+      },
+      {
+        "question": "What schedules the overnight data copy?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-1"
+        ],
+        "ranked": [],
+        "ms": [
+          6.061,
+          7.018,
+          5.394
+        ],
+        "stable": true
+      },
+      {
+        "question": "What does the Maple scheduler launch?",
+        "category": "direct",
+        "gold": [
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "backup-3",
+          "backup-4"
+        ],
+        "ms": [
+          14.879,
+          14.111,
+          17.013
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which process gets started by Maple?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "backup-3",
+          "backup-4"
+        ],
+        "ms": [
+          53.363,
+          15.329,
+          22.458
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the Otter worker upload snapshots?",
+        "category": "direct",
+        "gold": [
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-3",
+          "alerts-2",
+          "alerts-3",
+          "export-3"
+        ],
+        "ms": [
+          42.487,
+          40.886,
+          28.95
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are compressed copies made by Otter kept?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-3",
+          "backup-4",
+          "backup-1",
+          "backup-5"
+        ],
+        "ms": [
+          14.853,
+          13.345,
+          12.727
+        ],
+        "stable": true
+      },
+      {
+        "question": "How long are snapshots retained in the Birch vault?",
+        "category": "direct",
+        "gold": [
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "backup-2",
+          "backup-5",
+          "backup-1"
+        ],
+        "ms": [
+          14.158,
+          15.976,
+          18.281
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who looks after Birch and when are old copies removed?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "backup-2",
+          "backup-5",
+          "backup-1"
+        ],
+        "ms": [
+          14.838,
+          13.328,
+          14.852
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the Recovery team?",
+        "category": "direct",
+        "gold": [
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-5",
+          "usage-5",
+          "usage-4",
+          "search-4"
+        ],
+        "ms": [
+          21.004,
+          24.754,
+          22.543
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which channel handles urgent restoration requests?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-5"
+        ],
+        "ranked": [],
+        "ms": [
+          3.9,
+          4.787,
+          4.076
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which worker is started by the nightly backup scheduler?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-1",
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-1",
+          "backup-2",
+          "alerts-2",
+          "alerts-3",
+          "backup-3"
+        ],
+        "ms": [
+          24.445,
+          25.772,
+          25.53
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are snapshots from the worker launched by Maple stored?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-2",
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "alerts-2",
+          "alerts-3",
+          "backup-3"
+        ],
+        "ms": [
+          25.337,
+          26.801,
+          25.186
+        ],
+        "stable": true
+      },
+      {
+        "question": "How long are Otter uploads retained?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-3",
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-3",
+          "backup-4",
+          "backup-1",
+          "backup-5"
+        ],
+        "ms": [
+          14.234,
+          14.316,
+          13.661
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the administrator of Birch for a restore?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-4",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "backup-2",
+          "backup-5",
+          "backup-1"
+        ],
+        "ms": [
+          14.263,
+          12.862,
+          12.926
+        ],
+        "stable": true
+      },
+      {
+        "question": "When do backups start and how long does Birch keep copies?",
+        "category": "cross_document",
+        "gold": [
+          "backup-1",
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "backup-2",
+          "backup-5",
+          "backup-1"
+        ],
+        "ms": [
+          13.165,
+          12.939,
+          13.764
+        ],
+        "stable": true
+      },
+      {
+        "question": "What does Maple start and who handles emergency restores?",
+        "category": "cross_document",
+        "gold": [
+          "backup-2",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "backup-3",
+          "backup-4"
+        ],
+        "ms": [
+          12.987,
+          12.651,
+          12.743
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Otter write and how is Recovery contacted?",
+        "category": "cross_document",
+        "gold": [
+          "backup-3",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-3",
+          "backup-4",
+          "backup-5",
+          "backup-1"
+        ],
+        "ms": [
+          19.75,
+          18.295,
+          16.627
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the restore time guarantee?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [],
+        "ms": [
+          4.773,
+          4.778,
+          4.173
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many replicas does Birch maintain?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "backup-2",
+          "backup-5",
+          "backup-1"
+        ],
+        "ms": [
+          19.253,
+          21.056,
+          13.123
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where is the secondary backup region?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "backup-1",
+          "backup-2",
+          "backup-3"
+        ],
+        "ms": [
+          12.832,
+          11.793,
+          14.05
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which cache serves the usage dashboard?",
+        "category": "direct",
+        "gold": [
+          "usage-1"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-3",
+          "usage-4"
+        ],
+        "ms": [
+          16.643,
+          16.727,
+          16.424
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the consumption chart read its hourly counters?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-1"
+        ],
+        "ranked": [],
+        "ms": [
+          4.344,
+          4.437,
+          4.051
+        ],
+        "stable": true
+      },
+      {
+        "question": "How frequently is the Jade cache populated?",
+        "category": "direct",
+        "gold": [
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-3",
+          "usage-4"
+        ],
+        "ms": [
+          14.885,
+          13.526,
+          13.243
+        ],
+        "stable": true
+      },
+      {
+        "question": "What keeps Jade up to date?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-3",
+          "usage-4"
+        ],
+        "ms": [
+          14.458,
+          15.895,
+          13.808
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which stream supplies the Wren aggregator?",
+        "category": "direct",
+        "gold": [
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-2",
+          "usage-3",
+          "usage-4",
+          "usage-1",
+          "usage-5"
+        ],
+        "ms": [
+          17.565,
+          16.432,
+          18.531
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Wren get its event data?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-2",
+          "usage-3",
+          "usage-4",
+          "usage-1",
+          "usage-5"
+        ],
+        "ms": [
+          15.643,
+          14.954,
+          15.598
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who manages the Copper stream?",
+        "category": "direct",
+        "gold": [
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-5",
+          "usage-2",
+          "usage-1"
+        ],
+        "ms": [
+          13.585,
+          17.655,
+          17.282
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which engineers are responsible for Copper events?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-5",
+          "usage-2",
+          "usage-1"
+        ],
+        "ms": [
+          14.197,
+          14.91,
+          14.499
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should incidents for the Analytics team be filed?",
+        "category": "direct",
+        "gold": [
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-5",
+          "usage-4",
+          "search-4",
+          "search-5",
+          "alerts-4"
+        ],
+        "ms": [
+          22.428,
+          24.21,
+          24.278
+        ],
+        "stable": true
+      },
+      {
+        "question": "How can I report an analytics outage?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-5",
+          "usage-4",
+          "export-1",
+          "usage-3",
+          "usage-2"
+        ],
+        "ms": [
+          18.027,
+          16.619,
+          19.355
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is the cache behind the usage dashboard refreshed?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-1",
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-3",
+          "usage-4"
+        ],
+        "ms": [
+          17.148,
+          18.162,
+          21.932
+        ],
+        "stable": true
+      },
+      {
+        "question": "What stream supplies the service filling Jade?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-2",
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-1",
+          "usage-2",
+          "alerts-1"
+        ],
+        "ms": [
+          21.574,
+          21.287,
+          21.507
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the input stream for Wren?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-3",
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-2",
+          "usage-5",
+          "usage-1"
+        ],
+        "ms": [
+          21.877,
+          21.339,
+          16.154
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I contact the manager of Copper during an incident?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-4",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-5",
+          "usage-2",
+          "usage-1"
+        ],
+        "ms": [
+          12.468,
+          12.82,
+          16.164
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which cache serves the dashboard and who manages Copper?",
+        "category": "cross_document",
+        "gold": [
+          "usage-1",
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-1",
+          "usage-2",
+          "usage-5"
+        ],
+        "ms": [
+          24.991,
+          24.109,
+          24.888
+        ],
+        "stable": true
+      },
+      {
+        "question": "How frequently is Jade refreshed and where are Analytics incidents filed?",
+        "category": "cross_document",
+        "gold": [
+          "usage-2",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-5",
+          "usage-4",
+          "usage-1",
+          "usage-2",
+          "usage-3"
+        ],
+        "ms": [
+          16.876,
+          17.644,
+          18.328
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which stream feeds Wren and what is the Analytics reporting channel?",
+        "category": "cross_document",
+        "gold": [
+          "usage-3",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-5",
+          "usage-4",
+          "usage-3",
+          "usage-2",
+          "usage-1"
+        ],
+        "ms": [
+          32.396,
+          38.811,
+          36.66
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many dashboard users are active?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-3"
+        ],
+        "ms": [
+          19.085,
+          14.202,
+          13.603
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Jade cache capacity?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-3",
+          "usage-4"
+        ],
+        "ms": [
+          14.815,
+          17.293,
+          16.994
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Copper event retention period?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-5",
+          "usage-2",
+          "usage-1"
+        ],
+        "ms": [
+          18.115,
+          18.053,
+          17.636
+        ],
+        "stable": true
+      }
+    ],
+    "fulltext": [
+      {
+        "question": "Which index serves catalog search?",
+        "category": "direct",
+        "gold": [
+          "search-1"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2"
+        ],
+        "ms": [
+          16.983,
+          16.82,
+          15.2
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does product lookup get its records?",
+        "category": "paraphrase",
+        "gold": [
+          "search-1"
+        ],
+        "ranked": [
+          "search-1"
+        ],
+        "ms": [
+          14.884,
+          13.986,
+          11.324
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is the Iris index refreshed?",
+        "category": "direct",
+        "gold": [
+          "search-2"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          20.37,
+          19.219,
+          31.019
+        ],
+        "stable": true
+      },
+      {
+        "question": "What syncs Iris and at what interval?",
+        "category": "paraphrase",
+        "gold": [
+          "search-2"
+        ],
+        "ranked": [
+          "backup-1",
+          "backup-4",
+          "search-1",
+          "search-2"
+        ],
+        "ms": [
+          20.018,
+          14.719,
+          18.087
+        ],
+        "stable": true
+      },
+      {
+        "question": "What input does the Finch importer consume?",
+        "category": "direct",
+        "gold": [
+          "search-3"
+        ],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          17.67,
+          19.008,
+          17.262
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which upstream data stream supplies Finch?",
+        "category": "paraphrase",
+        "gold": [
+          "search-3"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-3",
+          "search-2",
+          "search-3"
+        ],
+        "ms": [
+          14.144,
+          9.779,
+          10.797
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who maintains the Orchid feed?",
+        "category": "direct",
+        "gold": [
+          "search-4"
+        ],
+        "ranked": [
+          "search-4",
+          "search-3",
+          "alerts-4",
+          "backup-2",
+          "usage-4"
+        ],
+        "ms": [
+          12.78,
+          13.011,
+          21.564
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which group looks after Orchid data?",
+        "category": "paraphrase",
+        "gold": [
+          "search-4"
+        ],
+        "ranked": [
+          "alerts-5",
+          "search-4",
+          "search-3"
+        ],
+        "ms": [
+          12.356,
+          11.641,
+          11.752
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I contact the Inventory team urgently?",
+        "category": "direct",
+        "gold": [
+          "search-5"
+        ],
+        "ranked": [
+          "backup-5",
+          "search-4",
+          "search-5",
+          "alerts-4",
+          "usage-4"
+        ],
+        "ms": [
+          16.369,
+          13.41,
+          16.807
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should an emergency for inventory staff go?",
+        "category": "paraphrase",
+        "gold": [
+          "search-5"
+        ],
+        "ranked": [
+          "backup-5",
+          "search-4",
+          "search-5",
+          "alerts-5",
+          "backup-4"
+        ],
+        "ms": [
+          16.255,
+          13.469,
+          13.677
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which importer updates the index used for catalog search?",
+        "category": "multi_hop",
+        "gold": [
+          "search-1",
+          "search-2"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "alerts-5",
+          "backup-5"
+        ],
+        "ms": [
+          51.134,
+          19.299,
+          22.49
+        ],
+        "stable": true
+      },
+      {
+        "question": "What feed supplies the process refreshing Iris?",
+        "category": "multi_hop",
+        "gold": [
+          "search-2",
+          "search-3"
+        ],
+        "ranked": [
+          "search-4",
+          "search-1",
+          "search-2",
+          "search-3",
+          "alerts-4"
+        ],
+        "ms": [
+          16.156,
+          13.465,
+          20.081
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who maintains the input to Finch?",
+        "category": "multi_hop",
+        "gold": [
+          "search-3",
+          "search-4"
+        ],
+        "ranked": [
+          "search-4",
+          "search-2",
+          "search-3",
+          "export-5",
+          "export-1"
+        ],
+        "ms": [
+          13.835,
+          19.44,
+          31.886
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I escalate to the Orchid maintainer?",
+        "category": "multi_hop",
+        "gold": [
+          "search-4",
+          "search-5"
+        ],
+        "ranked": [
+          "search-4",
+          "search-3",
+          "export-5",
+          "export-1",
+          "backup-3"
+        ],
+        "ms": [
+          21.727,
+          19.058,
+          13.067
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which index serves product lookup and who owns Orchid?",
+        "category": "cross_document",
+        "gold": [
+          "search-1",
+          "search-4"
+        ],
+        "ranked": [
+          "search-1",
+          "alerts-4",
+          "search-4",
+          "export-4",
+          "backup-4"
+        ],
+        "ms": [
+          9.783,
+          10.594,
+          10.293
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is Iris updated and how is Inventory paged?",
+        "category": "cross_document",
+        "gold": [
+          "search-2",
+          "search-5"
+        ],
+        "ranked": [
+          "search-4",
+          "search-5",
+          "backup-4",
+          "search-1",
+          "search-2"
+        ],
+        "ms": [
+          7.519,
+          7.512,
+          8.087
+        ],
+        "stable": true
+      },
+      {
+        "question": "What format does Finch read and where does Inventory take escalations?",
+        "category": "cross_document",
+        "gold": [
+          "search-3",
+          "search-5"
+        ],
+        "ranked": [
+          "search-5",
+          "search-3",
+          "search-4",
+          "backup-4",
+          "search-2"
+        ],
+        "ms": [
+          102.06,
+          7.18,
+          7.828
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many products are indexed?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [],
+        "ms": [
+          6.549,
+          4.878,
+          6.378
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Finch retry limit?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          8.07,
+          8.784,
+          15.246
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which region hosts Orchid?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-4",
+          "search-3"
+        ],
+        "ms": [
+          7.455,
+          6.102,
+          8.589
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue receives service alerts?",
+        "category": "direct",
+        "gold": [
+          "alerts-1"
+        ],
+        "ranked": [
+          "alerts-1",
+          "usage-5",
+          "export-1",
+          "export-2",
+          "alerts-2"
+        ],
+        "ms": [
+          7.403,
+          6.748,
+          6.988
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are outage notifications buffered?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-1"
+        ],
+        "ranked": [],
+        "ms": [
+          6.061,
+          9.149,
+          6.249
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the batch size for the Indigo queue?",
+        "category": "direct",
+        "gold": [
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-2",
+          "alerts-5",
+          "backup-5",
+          "export-1"
+        ],
+        "ms": [
+          12.866,
+          11.58,
+          22.231
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which consumer picks up Indigo messages?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-1",
+          "alerts-2"
+        ],
+        "ms": [
+          7.68,
+          7.484,
+          6.782
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway does the Heron worker call?",
+        "category": "direct",
+        "gold": [
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-2",
+          "export-5",
+          "alerts-4",
+          "backup-2"
+        ],
+        "ms": [
+          10.733,
+          11.187,
+          10.726
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Heron forward its messages?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-2"
+        ],
+        "ms": [
+          8.084,
+          6.372,
+          6.443
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the Echo gateway?",
+        "category": "direct",
+        "gold": [
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "export-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          10.722,
+          11.134,
+          10.003
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who is accountable for Echo delivery infrastructure?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-4",
+          "alerts-3",
+          "alerts-5",
+          "backup-5"
+        ],
+        "ms": [
+          7.252,
+          7.69,
+          8.297
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the Messaging team after hours?",
+        "category": "direct",
+        "gold": [
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-5",
+          "export-5",
+          "alerts-4",
+          "search-4",
+          "usage-4"
+        ],
+        "ms": [
+          12.087,
+          11.293,
+          8.689
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should overnight messaging incidents be reported?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-5"
+        ],
+        "ms": [
+          8.538,
+          7.53,
+          7.515
+        ],
+        "stable": true
+      },
+      {
+        "question": "What batch size is used to drain service alerts?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-1",
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-1",
+          "export-5",
+          "export-1",
+          "backup-3",
+          "export-2"
+        ],
+        "ms": [
+          7.614,
+          7.875,
+          6.599
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway receives messages from the consumer of Indigo?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-2",
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-2",
+          "usage-5",
+          "alerts-4",
+          "alerts-1"
+        ],
+        "ms": [
+          13.858,
+          9.206,
+          10.046
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which team owns the gateway used by Heron?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-3",
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "export-4",
+          "alerts-2",
+          "search-4"
+        ],
+        "ms": [
+          9.933,
+          8.869,
+          8.365
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I call the Echo owner overnight?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-4",
+          "alerts-5"
+        ],
+        "ranked": [
+          "export-5",
+          "alerts-4",
+          "alerts-3",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          12.064,
+          11.076,
+          8.693
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue buffers alerts and who owns Echo?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-1",
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-1",
+          "export-4",
+          "backup-4",
+          "alerts-3"
+        ],
+        "ms": [
+          11.888,
+          7.548,
+          6.046
+        ],
+        "stable": true
+      },
+      {
+        "question": "How big are Indigo batches and how is Messaging contacted?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-2",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-2",
+          "alerts-4",
+          "alerts-1",
+          "backup-4",
+          "alerts-5"
+        ],
+        "ms": [
+          5.698,
+          7.795,
+          5.723
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway does Heron call and how is Messaging paged?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-3",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "export-5",
+          "backup-4",
+          "alerts-5"
+        ],
+        "ms": [
+          5.243,
+          5.503,
+          5.417
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the maximum alert payload?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-4",
+          "backup-2",
+          "search-4",
+          "usage-4",
+          "export-4"
+        ],
+        "ms": [
+          10.138,
+          8.679,
+          9.402
+        ],
+        "stable": true
+      },
+      {
+        "question": "When does Indigo discard expired alerts?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-1",
+          "alerts-2"
+        ],
+        "ms": [
+          7.491,
+          5.928,
+          5.337
+        ],
+        "stable": true
+      },
+      {
+        "question": "Does Echo support SMS?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-4",
+          "alerts-3"
+        ],
+        "ms": [
+          6.957,
+          6.65,
+          5.328
+        ],
+        "stable": true
+      },
+      {
+        "question": "When does the nightly backup start?",
+        "category": "direct",
+        "gold": [
+          "backup-1"
+        ],
+        "ranked": [
+          "backup-1",
+          "alerts-4",
+          "backup-2",
+          "search-4",
+          "usage-4"
+        ],
+        "ms": [
+          9.412,
+          7.035,
+          9.708
+        ],
+        "stable": true
+      },
+      {
+        "question": "What schedules the overnight data copy?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-1"
+        ],
+        "ranked": [
+          "alerts-4",
+          "backup-2",
+          "search-4",
+          "usage-4",
+          "export-4"
+        ],
+        "ms": [
+          10.592,
+          7.464,
+          8.062
+        ],
+        "stable": true
+      },
+      {
+        "question": "What does the Maple scheduler launch?",
+        "category": "direct",
+        "gold": [
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "alerts-4",
+          "search-4",
+          "usage-4"
+        ],
+        "ms": [
+          9.358,
+          8.856,
+          10.477
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which process gets started by Maple?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1"
+        ],
+        "ms": [
+          5.917,
+          5.015,
+          4.822
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the Otter worker upload snapshots?",
+        "category": "direct",
+        "gold": [
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-2",
+          "backup-4",
+          "alerts-3",
+          "export-3"
+        ],
+        "ms": [
+          10.953,
+          6.644,
+          7.868
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are compressed copies made by Otter kept?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-2"
+        ],
+        "ms": [
+          5.205,
+          4.547,
+          5.022
+        ],
+        "stable": true
+      },
+      {
+        "question": "How long are snapshots retained in the Birch vault?",
+        "category": "direct",
+        "gold": [
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-4",
+          "search-3",
+          "export-3",
+          "alerts-2"
+        ],
+        "ms": [
+          8.079,
+          8.983,
+          10.004
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who looks after Birch and when are old copies removed?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "alerts-5",
+          "backup-3"
+        ],
+        "ms": [
+          5.112,
+          4.709,
+          4.567
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the Recovery team?",
+        "category": "direct",
+        "gold": [
+          "backup-5"
+        ],
+        "ranked": [
+          "export-5",
+          "backup-5",
+          "backup-4",
+          "alerts-4",
+          "search-4"
+        ],
+        "ms": [
+          6.69,
+          9.212,
+          6.695
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which channel handles urgent restoration requests?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-5"
+        ],
+        "ranked": [
+          "search-5"
+        ],
+        "ms": [
+          4.654,
+          4.723,
+          4.516
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which worker is started by the nightly backup scheduler?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-1",
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-1",
+          "backup-2",
+          "alerts-3",
+          "backup-3",
+          "export-3"
+        ],
+        "ms": [
+          7.038,
+          7.554,
+          6.116
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are snapshots from the worker launched by Maple stored?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-2",
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-3",
+          "backup-1",
+          "usage-3",
+          "search-1"
+        ],
+        "ms": [
+          8.222,
+          7.562,
+          7.372
+        ],
+        "stable": true
+      },
+      {
+        "question": "How long are Otter uploads retained?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-3",
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-2"
+        ],
+        "ms": [
+          5.103,
+          5.053,
+          4.339
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the administrator of Birch for a restore?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-4",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-4",
+          "export-5",
+          "alerts-2",
+          "backup-3",
+          "alerts-5"
+        ],
+        "ms": [
+          6.248,
+          7.391,
+          6.916
+        ],
+        "stable": true
+      },
+      {
+        "question": "When do backups start and how long does Birch keep copies?",
+        "category": "cross_document",
+        "gold": [
+          "backup-1",
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3"
+        ],
+        "ms": [
+          5.299,
+          4.809,
+          4.482
+        ],
+        "stable": true
+      },
+      {
+        "question": "What does Maple start and who handles emergency restores?",
+        "category": "cross_document",
+        "gold": [
+          "backup-2",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-5",
+          "backup-2",
+          "backup-4",
+          "backup-1"
+        ],
+        "ms": [
+          5.187,
+          6.027,
+          4.913
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Otter write and how is Recovery contacted?",
+        "category": "cross_document",
+        "gold": [
+          "backup-3",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-2",
+          "backup-3",
+          "backup-5"
+        ],
+        "ms": [
+          6.528,
+          5.803,
+          5.637
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the restore time guarantee?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-4",
+          "backup-2",
+          "search-4",
+          "usage-4",
+          "export-4"
+        ],
+        "ms": [
+          7.941,
+          8.485,
+          8.584
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many replicas does Birch maintain?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "backup-3",
+          "backup-4"
+        ],
+        "ms": [
+          5.25,
+          9.517,
+          5.531
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where is the secondary backup region?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "backup-1",
+          "alerts-4",
+          "backup-2",
+          "search-4",
+          "usage-4"
+        ],
+        "ms": [
+          10.194,
+          7.776,
+          8.656
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which cache serves the usage dashboard?",
+        "category": "direct",
+        "gold": [
+          "usage-1"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          6.196,
+          8.862,
+          6.907
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the consumption chart read its hourly counters?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-1"
+        ],
+        "ranked": [
+          "usage-1",
+          "alerts-4",
+          "backup-2",
+          "search-4",
+          "usage-4"
+        ],
+        "ms": [
+          8.375,
+          7.919,
+          7.817
+        ],
+        "stable": true
+      },
+      {
+        "question": "How frequently is the Jade cache populated?",
+        "category": "direct",
+        "gold": [
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          6.885,
+          7.663,
+          6.644
+        ],
+        "stable": true
+      },
+      {
+        "question": "What keeps Jade up to date?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "export-5",
+          "export-1",
+          "backup-3"
+        ],
+        "ms": [
+          7.301,
+          4.961,
+          5.477
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which stream supplies the Wren aggregator?",
+        "category": "direct",
+        "gold": [
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-2",
+          "usage-4",
+          "alerts-4",
+          "backup-2"
+        ],
+        "ms": [
+          7.934,
+          7.93,
+          7.488
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Wren get its event data?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-2"
+        ],
+        "ms": [
+          4.582,
+          5.625,
+          4.72
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who manages the Copper stream?",
+        "category": "direct",
+        "gold": [
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-3",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          6.818,
+          10.201,
+          9.148
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which engineers are responsible for Copper events?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "alerts-5",
+          "backup-5",
+          "backup-4"
+        ],
+        "ms": [
+          5.742,
+          5.547,
+          5.535
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should incidents for the Analytics team be filed?",
+        "category": "direct",
+        "gold": [
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-5",
+          "alerts-5",
+          "backup-5",
+          "backup-4"
+        ],
+        "ms": [
+          7.713,
+          6.958,
+          6.71
+        ],
+        "stable": true
+      },
+      {
+        "question": "How can I report an analytics outage?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-5"
+        ],
+        "ranked": [
+          "export-1",
+          "usage-4",
+          "usage-5"
+        ],
+        "ms": [
+          4.796,
+          5.255,
+          5.569
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is the cache behind the usage dashboard refreshed?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-1",
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          7.828,
+          8.732,
+          6.452
+        ],
+        "stable": true
+      },
+      {
+        "question": "What stream supplies the service filling Jade?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-2",
+          "usage-3"
+        ],
+        "ranked": [
+          "alerts-1",
+          "usage-4",
+          "usage-3",
+          "usage-1",
+          "usage-2"
+        ],
+        "ms": [
+          6.946,
+          6.568,
+          5.935
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the input stream for Wren?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-3",
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "alerts-4",
+          "usage-4",
+          "export-4",
+          "usage-2"
+        ],
+        "ms": [
+          8.444,
+          8.22,
+          7.863
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I contact the manager of Copper during an incident?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-4",
+          "usage-5"
+        ],
+        "ranked": [
+          "backup-5",
+          "alerts-2",
+          "usage-4",
+          "usage-5",
+          "usage-3"
+        ],
+        "ms": [
+          7.625,
+          10.504,
+          11.414
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which cache serves the dashboard and who manages Copper?",
+        "category": "cross_document",
+        "gold": [
+          "usage-1",
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-1",
+          "backup-4",
+          "usage-3",
+          "usage-2"
+        ],
+        "ms": [
+          10.146,
+          7.447,
+          7.814
+        ],
+        "stable": true
+      },
+      {
+        "question": "How frequently is Jade refreshed and where are Analytics incidents filed?",
+        "category": "cross_document",
+        "gold": [
+          "usage-2",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-5",
+          "backup-4",
+          "usage-1",
+          "usage-2"
+        ],
+        "ms": [
+          7.07,
+          6.404,
+          5.356
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which stream feeds Wren and what is the Analytics reporting channel?",
+        "category": "cross_document",
+        "gold": [
+          "usage-3",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-3",
+          "usage-5",
+          "backup-4",
+          "usage-2"
+        ],
+        "ms": [
+          10.918,
+          17.212,
+          10.913
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many dashboard users are active?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-1"
+        ],
+        "ms": [
+          5.183,
+          4.803,
+          4.965
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Jade cache capacity?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          7.981,
+          9.826,
+          10.324
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Copper event retention period?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-4",
+          "usage-3",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          11.155,
+          10.533,
+          10.94
+        ],
+        "stable": true
+      }
+    ],
+    "vector": [
+      {
+        "question": "Which index serves catalog search?",
+        "category": "direct",
+        "gold": [
+          "search-1"
+        ],
+        "ranked": [
+          "search-1",
+          "export-3",
+          "search-2",
+          "search-4",
+          "usage-2"
+        ],
+        "ms": [
+          31.942,
+          32.051,
+          29.062
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does product lookup get its records?",
+        "category": "paraphrase",
+        "gold": [
+          "search-1"
+        ],
+        "ranked": [
+          "search-1",
+          "search-4",
+          "export-5",
+          "export-3",
+          "export-4"
+        ],
+        "ms": [
+          29.431,
+          25.15,
+          26.776
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is the Iris index refreshed?",
+        "category": "direct",
+        "gold": [
+          "search-2"
+        ],
+        "ranked": [
+          "search-2",
+          "search-1",
+          "usage-2",
+          "backup-4",
+          "usage-1"
+        ],
+        "ms": [
+          23.767,
+          25.147,
+          22.99
+        ],
+        "stable": true
+      },
+      {
+        "question": "What syncs Iris and at what interval?",
+        "category": "paraphrase",
+        "gold": [
+          "search-2"
+        ],
+        "ranked": [
+          "search-2",
+          "search-1",
+          "backup-1",
+          "backup-4",
+          "alerts-5"
+        ],
+        "ms": [
+          25.739,
+          26.454,
+          30.164
+        ],
+        "stable": true
+      },
+      {
+        "question": "What input does the Finch importer consume?",
+        "category": "direct",
+        "gold": [
+          "search-3"
+        ],
+        "ranked": [
+          "search-3",
+          "search-2",
+          "alerts-3",
+          "search-4",
+          "usage-3"
+        ],
+        "ms": [
+          25.94,
+          30.135,
+          23.909
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which upstream data stream supplies Finch?",
+        "category": "paraphrase",
+        "gold": [
+          "search-3"
+        ],
+        "ranked": [
+          "search-3",
+          "usage-4",
+          "usage-3",
+          "alerts-3",
+          "search-2"
+        ],
+        "ms": [
+          24.997,
+          22.756,
+          20.269
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who maintains the Orchid feed?",
+        "category": "direct",
+        "gold": [
+          "search-4"
+        ],
+        "ranked": [
+          "search-4",
+          "search-3",
+          "search-2",
+          "alerts-2",
+          "alerts-3"
+        ],
+        "ms": [
+          18.119,
+          20.448,
+          24.836
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which group looks after Orchid data?",
+        "category": "paraphrase",
+        "gold": [
+          "search-4"
+        ],
+        "ranked": [
+          "search-4",
+          "search-3",
+          "search-1",
+          "usage-4",
+          "search-2"
+        ],
+        "ms": [
+          22.187,
+          19.503,
+          20.276
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I contact the Inventory team urgently?",
+        "category": "direct",
+        "gold": [
+          "search-5"
+        ],
+        "ranked": [
+          "search-5",
+          "search-4",
+          "export-5",
+          "backup-5",
+          "export-4"
+        ],
+        "ms": [
+          28.55,
+          22.492,
+          24.741
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should an emergency for inventory staff go?",
+        "category": "paraphrase",
+        "gold": [
+          "search-5"
+        ],
+        "ranked": [
+          "search-5",
+          "backup-5",
+          "export-5",
+          "search-4",
+          "export-4"
+        ],
+        "ms": [
+          24.709,
+          25.595,
+          22.948
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which importer updates the index used for catalog search?",
+        "category": "multi_hop",
+        "gold": [
+          "search-1",
+          "search-2"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "usage-2",
+          "search-4"
+        ],
+        "ms": [
+          24.811,
+          24.118,
+          23.819
+        ],
+        "stable": true
+      },
+      {
+        "question": "What feed supplies the process refreshing Iris?",
+        "category": "multi_hop",
+        "gold": [
+          "search-2",
+          "search-3"
+        ],
+        "ranked": [
+          "search-2",
+          "search-1",
+          "search-3",
+          "search-4",
+          "export-2"
+        ],
+        "ms": [
+          24.013,
+          22.547,
+          20.307
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who maintains the input to Finch?",
+        "category": "multi_hop",
+        "gold": [
+          "search-3",
+          "search-4"
+        ],
+        "ranked": [
+          "search-3",
+          "search-2",
+          "alerts-3",
+          "alerts-4",
+          "search-4"
+        ],
+        "ms": [
+          19.146,
+          21.612,
+          20.836
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I escalate to the Orchid maintainer?",
+        "category": "multi_hop",
+        "gold": [
+          "search-4",
+          "search-5"
+        ],
+        "ranked": [
+          "search-4",
+          "search-3",
+          "export-5",
+          "alerts-2",
+          "export-1"
+        ],
+        "ms": [
+          24.612,
+          23.099,
+          24.643
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which index serves product lookup and who owns Orchid?",
+        "category": "cross_document",
+        "gold": [
+          "search-1",
+          "search-4"
+        ],
+        "ranked": [
+          "search-1",
+          "search-4",
+          "search-3",
+          "export-4",
+          "search-2"
+        ],
+        "ms": [
+          38.163,
+          19.483,
+          31.055
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is Iris updated and how is Inventory paged?",
+        "category": "cross_document",
+        "gold": [
+          "search-2",
+          "search-5"
+        ],
+        "ranked": [
+          "search-2",
+          "search-1",
+          "search-4",
+          "usage-2",
+          "backup-4"
+        ],
+        "ms": [
+          21.245,
+          19.953,
+          18.455
+        ],
+        "stable": true
+      },
+      {
+        "question": "What format does Finch read and where does Inventory take escalations?",
+        "category": "cross_document",
+        "gold": [
+          "search-3",
+          "search-5"
+        ],
+        "ranked": [
+          "search-3",
+          "search-5",
+          "search-4",
+          "search-2",
+          "alerts-3"
+        ],
+        "ms": [
+          19.839,
+          22.316,
+          17.701
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many products are indexed?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "usage-2",
+          "search-4",
+          "usage-1"
+        ],
+        "ms": [
+          15.189,
+          18.984,
+          19.059
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Finch retry limit?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "alerts-2",
+          "alerts-3",
+          "search-5"
+        ],
+        "ms": [
+          18.162,
+          17.99,
+          22.605
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which region hosts Orchid?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-4",
+          "search-3",
+          "search-1",
+          "search-2",
+          "alerts-2"
+        ],
+        "ms": [
+          16.856,
+          16.273,
+          18.092
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue receives service alerts?",
+        "category": "direct",
+        "gold": [
+          "alerts-1"
+        ],
+        "ranked": [
+          "alerts-1",
+          "export-2",
+          "alerts-2",
+          "alerts-3",
+          "search-5"
+        ],
+        "ms": [
+          17.476,
+          19.677,
+          18.478
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are outage notifications buffered?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-1"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-5",
+          "alerts-4",
+          "alerts-3",
+          "alerts-2"
+        ],
+        "ms": [
+          17.126,
+          18.377,
+          18.747
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the batch size for the Indigo queue?",
+        "category": "direct",
+        "gold": [
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-2",
+          "alerts-1",
+          "export-2",
+          "export-1",
+          "alerts-5"
+        ],
+        "ms": [
+          21.149,
+          18.998,
+          20.914
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which consumer picks up Indigo messages?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-5",
+          "alerts-4",
+          "alerts-2",
+          "export-2"
+        ],
+        "ms": [
+          19.865,
+          17.979,
+          15.323
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway does the Heron worker call?",
+        "category": "direct",
+        "gold": [
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-2",
+          "alerts-4",
+          "export-2",
+          "backup-2"
+        ],
+        "ms": [
+          16.562,
+          18.905,
+          14.513
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Heron forward its messages?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-4",
+          "alerts-2",
+          "alerts-5",
+          "alerts-1"
+        ],
+        "ms": [
+          14.348,
+          16.997,
+          17.138
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the Echo gateway?",
+        "category": "direct",
+        "gold": [
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-1",
+          "alerts-5",
+          "export-4"
+        ],
+        "ms": [
+          18.826,
+          18.208,
+          14.404
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who is accountable for Echo delivery infrastructure?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "search-5",
+          "alerts-5",
+          "alerts-1"
+        ],
+        "ms": [
+          17.421,
+          18.357,
+          17.55
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the Messaging team after hours?",
+        "category": "direct",
+        "gold": [
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-5",
+          "alerts-4",
+          "export-5",
+          "search-5",
+          "backup-5"
+        ],
+        "ms": [
+          17.019,
+          15.488,
+          18.454
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should overnight messaging incidents be reported?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-5",
+          "alerts-1",
+          "usage-5",
+          "search-5",
+          "alerts-4"
+        ],
+        "ms": [
+          17.365,
+          18.161,
+          24.138
+        ],
+        "stable": true
+      },
+      {
+        "question": "What batch size is used to drain service alerts?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-1",
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-2",
+          "alerts-3",
+          "alerts-5",
+          "usage-3"
+        ],
+        "ms": [
+          20.972,
+          17.946,
+          19.744
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway receives messages from the consumer of Indigo?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-2",
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-5"
+        ],
+        "ms": [
+          17.927,
+          15.514,
+          16.809
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which team owns the gateway used by Heron?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-3",
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-4",
+          "alerts-2",
+          "export-4",
+          "usage-4"
+        ],
+        "ms": [
+          19.275,
+          19.425,
+          17.014
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I call the Echo owner overnight?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-4",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-5",
+          "export-5",
+          "alerts-1"
+        ],
+        "ms": [
+          18.776,
+          16.723,
+          17.931
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue buffers alerts and who owns Echo?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-1",
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-1",
+          "alerts-2",
+          "alerts-5"
+        ],
+        "ms": [
+          16.907,
+          20.258,
+          19.875
+        ],
+        "stable": true
+      },
+      {
+        "question": "How big are Indigo batches and how is Messaging contacted?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-2",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-2",
+          "alerts-1",
+          "alerts-5",
+          "alerts-4",
+          "alerts-3"
+        ],
+        "ms": [
+          19.02,
+          18.491,
+          14.895
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway does Heron call and how is Messaging paged?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-3",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-4",
+          "alerts-2",
+          "alerts-5",
+          "alerts-1"
+        ],
+        "ms": [
+          18.902,
+          21.42,
+          19.035
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the maximum alert payload?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-1",
+          "search-5",
+          "alerts-4",
+          "alerts-3",
+          "alerts-5"
+        ],
+        "ms": [
+          18.723,
+          17.734,
+          17.377
+        ],
+        "stable": true
+      },
+      {
+        "question": "When does Indigo discard expired alerts?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-1",
+          "alerts-2",
+          "alerts-5",
+          "export-2",
+          "search-2"
+        ],
+        "ms": [
+          16.844,
+          22.304,
+          21.143
+        ],
+        "stable": true
+      },
+      {
+        "question": "Does Echo support SMS?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-5",
+          "export-5",
+          "backup-5"
+        ],
+        "ms": [
+          14.417,
+          15.662,
+          16.05
+        ],
+        "stable": true
+      },
+      {
+        "question": "When does the nightly backup start?",
+        "category": "direct",
+        "gold": [
+          "backup-1"
+        ],
+        "ranked": [
+          "backup-1",
+          "backup-4",
+          "backup-3",
+          "usage-1",
+          "backup-5"
+        ],
+        "ms": [
+          17.755,
+          13.923,
+          19.174
+        ],
+        "stable": true
+      },
+      {
+        "question": "What schedules the overnight data copy?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-1"
+        ],
+        "ranked": [
+          "backup-1",
+          "export-5",
+          "export-1",
+          "search-2",
+          "backup-4"
+        ],
+        "ms": [
+          16.632,
+          16.427,
+          17.164
+        ],
+        "stable": true
+      },
+      {
+        "question": "What does the Maple scheduler launch?",
+        "category": "direct",
+        "gold": [
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "search-3",
+          "export-2",
+          "export-1"
+        ],
+        "ms": [
+          17.44,
+          15.982,
+          12.255
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which process gets started by Maple?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "export-1",
+          "export-3",
+          "usage-3"
+        ],
+        "ms": [
+          17.224,
+          19.151,
+          20.259
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the Otter worker upload snapshots?",
+        "category": "direct",
+        "gold": [
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-2",
+          "export-5",
+          "backup-4",
+          "export-3"
+        ],
+        "ms": [
+          21.152,
+          18.961,
+          15.912
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are compressed copies made by Otter kept?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-3",
+          "export-4",
+          "export-3",
+          "backup-4",
+          "export-5"
+        ],
+        "ms": [
+          15.748,
+          16.677,
+          17.218
+        ],
+        "stable": true
+      },
+      {
+        "question": "How long are snapshots retained in the Birch vault?",
+        "category": "direct",
+        "gold": [
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "backup-1",
+          "export-3",
+          "usage-2"
+        ],
+        "ms": [
+          16.816,
+          14.141,
+          15.357
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who looks after Birch and when are old copies removed?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "export-4",
+          "export-3",
+          "backup-1"
+        ],
+        "ms": [
+          19.506,
+          17.479,
+          18.85
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the Recovery team?",
+        "category": "direct",
+        "gold": [
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-5",
+          "backup-4",
+          "export-5",
+          "search-5",
+          "usage-5"
+        ],
+        "ms": [
+          14.704,
+          15.891,
+          14.279
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which channel handles urgent restoration requests?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-5",
+          "alerts-5",
+          "export-5",
+          "backup-4",
+          "search-5"
+        ],
+        "ms": [
+          15.714,
+          14.623,
+          12.996
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which worker is started by the nightly backup scheduler?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-1",
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-1",
+          "backup-2",
+          "export-3",
+          "alerts-2",
+          "export-2"
+        ],
+        "ms": [
+          19.311,
+          14.617,
+          14.582
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are snapshots from the worker launched by Maple stored?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-2",
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-1",
+          "backup-3",
+          "backup-2",
+          "backup-4",
+          "export-3"
+        ],
+        "ms": [
+          18.569,
+          16.216,
+          20.859
+        ],
+        "stable": true
+      },
+      {
+        "question": "How long are Otter uploads retained?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-3",
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-4",
+          "backup-2",
+          "export-5",
+          "usage-2"
+        ],
+        "ms": [
+          16.056,
+          16.492,
+          19.137
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the administrator of Birch for a restore?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-4",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-5",
+          "backup-3",
+          "backup-1",
+          "export-4"
+        ],
+        "ms": [
+          18.38,
+          15.292,
+          15.257
+        ],
+        "stable": true
+      },
+      {
+        "question": "When do backups start and how long does Birch keep copies?",
+        "category": "cross_document",
+        "gold": [
+          "backup-1",
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-1",
+          "backup-3",
+          "export-3",
+          "export-4"
+        ],
+        "ms": [
+          13.23,
+          17.66,
+          16.806
+        ],
+        "stable": true
+      },
+      {
+        "question": "What does Maple start and who handles emergency restores?",
+        "category": "cross_document",
+        "gold": [
+          "backup-2",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-1",
+          "backup-2",
+          "backup-4",
+          "backup-5",
+          "search-5"
+        ],
+        "ms": [
+          14.933,
+          15.672,
+          15.751
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Otter write and how is Recovery contacted?",
+        "category": "cross_document",
+        "gold": [
+          "backup-3",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-2",
+          "backup-5",
+          "backup-4",
+          "export-5"
+        ],
+        "ms": [
+          18.164,
+          19.008,
+          16.256
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the restore time guarantee?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "backup-4",
+          "backup-1",
+          "backup-5",
+          "usage-2",
+          "backup-3"
+        ],
+        "ms": [
+          13.551,
+          25.396,
+          20.047
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many replicas does Birch maintain?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "export-4",
+          "search-4",
+          "export-3"
+        ],
+        "ms": [
+          18.452,
+          19.052,
+          17.129
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where is the secondary backup region?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "backup-1",
+          "backup-5",
+          "backup-4",
+          "export-5",
+          "backup-3"
+        ],
+        "ms": [
+          16.332,
+          15.529,
+          16.714
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which cache serves the usage dashboard?",
+        "category": "direct",
+        "gold": [
+          "usage-1"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "export-3",
+          "usage-4",
+          "export-4"
+        ],
+        "ms": [
+          15.204,
+          14.144,
+          12.994
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the consumption chart read its hourly counters?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-1"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-4",
+          "backup-1",
+          "usage-2",
+          "usage-3"
+        ],
+        "ms": [
+          15.471,
+          16.886,
+          14.514
+        ],
+        "stable": true
+      },
+      {
+        "question": "How frequently is the Jade cache populated?",
+        "category": "direct",
+        "gold": [
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-2",
+          "usage-1",
+          "export-3",
+          "backup-4",
+          "search-2"
+        ],
+        "ms": [
+          14.055,
+          12.556,
+          15.716
+        ],
+        "stable": true
+      },
+      {
+        "question": "What keeps Jade up to date?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-2",
+          "usage-1",
+          "export-3",
+          "backup-3",
+          "backup-1"
+        ],
+        "ms": [
+          13.366,
+          15.437,
+          17.514
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which stream supplies the Wren aggregator?",
+        "category": "direct",
+        "gold": [
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-2",
+          "alerts-4",
+          "search-4"
+        ],
+        "ms": [
+          16.212,
+          15.157,
+          11.48
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Wren get its event data?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-2",
+          "usage-4",
+          "usage-5",
+          "export-3"
+        ],
+        "ms": [
+          15.744,
+          13.533,
+          12.945
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who manages the Copper stream?",
+        "category": "direct",
+        "gold": [
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-3",
+          "export-3",
+          "export-4",
+          "alerts-3"
+        ],
+        "ms": [
+          13.482,
+          13.611,
+          16.233
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which engineers are responsible for Copper events?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-3",
+          "usage-5",
+          "search-5",
+          "export-3"
+        ],
+        "ms": [
+          16.739,
+          16.546,
+          14.109
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should incidents for the Analytics team be filed?",
+        "category": "direct",
+        "gold": [
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-5",
+          "usage-4",
+          "search-5",
+          "usage-3",
+          "export-5"
+        ],
+        "ms": [
+          17.189,
+          12.331,
+          13.463
+        ],
+        "stable": true
+      },
+      {
+        "question": "How can I report an analytics outage?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-5",
+          "usage-4",
+          "export-1",
+          "alerts-1",
+          "export-5"
+        ],
+        "ms": [
+          15.233,
+          18.101,
+          12.884
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is the cache behind the usage dashboard refreshed?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-1",
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "export-3",
+          "search-2",
+          "backup-4"
+        ],
+        "ms": [
+          13.866,
+          17.999,
+          13.488
+        ],
+        "stable": true
+      },
+      {
+        "question": "What stream supplies the service filling Jade?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-2",
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-2",
+          "usage-1",
+          "usage-4",
+          "export-3",
+          "usage-3"
+        ],
+        "ms": [
+          14.627,
+          15.362,
+          18.264
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the input stream for Wren?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-3",
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "alerts-4",
+          "export-4",
+          "usage-2"
+        ],
+        "ms": [
+          14.772,
+          17.629,
+          16.723
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I contact the manager of Copper during an incident?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-4",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-4",
+          "backup-5",
+          "usage-3",
+          "usage-5",
+          "export-5"
+        ],
+        "ms": [
+          18.455,
+          18.505,
+          17.122
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which cache serves the dashboard and who manages Copper?",
+        "category": "cross_document",
+        "gold": [
+          "usage-1",
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-1",
+          "usage-2",
+          "export-3",
+          "usage-3"
+        ],
+        "ms": [
+          16.562,
+          17.348,
+          15.659
+        ],
+        "stable": true
+      },
+      {
+        "question": "How frequently is Jade refreshed and where are Analytics incidents filed?",
+        "category": "cross_document",
+        "gold": [
+          "usage-2",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-2",
+          "usage-1",
+          "usage-5",
+          "usage-4",
+          "export-3"
+        ],
+        "ms": [
+          15.549,
+          15.999,
+          20.503
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which stream feeds Wren and what is the Analytics reporting channel?",
+        "category": "cross_document",
+        "gold": [
+          "usage-3",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-5",
+          "usage-2",
+          "export-1"
+        ],
+        "ms": [
+          15.271,
+          23.148,
+          18.519
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many dashboard users are active?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-5",
+          "usage-4",
+          "alerts-4"
+        ],
+        "ms": [
+          16.806,
+          16.981,
+          16.086
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Jade cache capacity?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-2",
+          "usage-1",
+          "export-3",
+          "backup-4",
+          "export-4"
+        ],
+        "ms": [
+          14.799,
+          14.488,
+          17.567
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Copper event retention period?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "backup-4",
+          "export-3",
+          "usage-1"
+        ],
+        "ms": [
+          18.681,
+          16.169,
+          16.925
+        ],
+        "stable": true
+      }
+    ],
+    "hybrid": [
+      {
+        "question": "Which index serves catalog search?",
+        "category": "direct",
+        "gold": [
+          "search-1"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "search-4",
+          "export-2"
+        ],
+        "ms": [
+          124.144,
+          102.241,
+          97.287
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does product lookup get its records?",
+        "category": "paraphrase",
+        "gold": [
+          "search-1"
+        ],
+        "ranked": [
+          "search-1",
+          "search-4",
+          "search-3",
+          "export-3",
+          "export-4"
+        ],
+        "ms": [
+          92.262,
+          104.706,
+          76.781
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is the Iris index refreshed?",
+        "category": "direct",
+        "gold": [
+          "search-2"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "usage-1",
+          "search-4",
+          "usage-4"
+        ],
+        "ms": [
+          84.192,
+          79.714,
+          109.855
+        ],
+        "stable": true
+      },
+      {
+        "question": "What syncs Iris and at what interval?",
+        "category": "paraphrase",
+        "gold": [
+          "search-2"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "backup-4",
+          "backup-1",
+          "search-3"
+        ],
+        "ms": [
+          145.816,
+          76.905,
+          68.806
+        ],
+        "stable": true
+      },
+      {
+        "question": "What input does the Finch importer consume?",
+        "category": "direct",
+        "gold": [
+          "search-3"
+        ],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "search-4",
+          "search-5",
+          "alerts-4"
+        ],
+        "ms": [
+          76.989,
+          84.769,
+          67.152
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which upstream data stream supplies Finch?",
+        "category": "paraphrase",
+        "gold": [
+          "search-3"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "search-2",
+          "search-3",
+          "usage-5"
+        ],
+        "ms": [
+          57.104,
+          51.176,
+          50.666
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who maintains the Orchid feed?",
+        "category": "direct",
+        "gold": [
+          "search-4"
+        ],
+        "ranked": [
+          "search-3",
+          "search-4",
+          "search-2",
+          "alerts-3",
+          "alerts-2"
+        ],
+        "ms": [
+          62.502,
+          64.589,
+          63.349
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which group looks after Orchid data?",
+        "category": "paraphrase",
+        "gold": [
+          "search-4"
+        ],
+        "ranked": [
+          "search-3",
+          "search-4",
+          "search-2",
+          "search-1",
+          "alerts-2"
+        ],
+        "ms": [
+          54.681,
+          60.084,
+          53.901
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I contact the Inventory team urgently?",
+        "category": "direct",
+        "gold": [
+          "search-5"
+        ],
+        "ranked": [
+          "search-4",
+          "search-5",
+          "search-3",
+          "backup-4",
+          "backup-2"
+        ],
+        "ms": [
+          60.056,
+          66.124,
+          66.034
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should an emergency for inventory staff go?",
+        "category": "paraphrase",
+        "gold": [
+          "search-5"
+        ],
+        "ranked": [
+          "search-5",
+          "search-4",
+          "backup-4",
+          "backup-5",
+          "alerts-5"
+        ],
+        "ms": [
+          64.291,
+          69.83,
+          61.884
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which importer updates the index used for catalog search?",
+        "category": "multi_hop",
+        "gold": [
+          "search-1",
+          "search-2"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-3",
+          "search-4",
+          "search-5"
+        ],
+        "ms": [
+          69.583,
+          69.536,
+          60.827
+        ],
+        "stable": true
+      },
+      {
+        "question": "What feed supplies the process refreshing Iris?",
+        "category": "multi_hop",
+        "gold": [
+          "search-2",
+          "search-3"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-4",
+          "search-3",
+          "usage-4"
+        ],
+        "ms": [
+          52.907,
+          48.22,
+          54.751
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who maintains the input to Finch?",
+        "category": "multi_hop",
+        "gold": [
+          "search-3",
+          "search-4"
+        ],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "search-4",
+          "alerts-4",
+          "search-5"
+        ],
+        "ms": [
+          51.563,
+          71.355,
+          68.694
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I escalate to the Orchid maintainer?",
+        "category": "multi_hop",
+        "gold": [
+          "search-4",
+          "search-5"
+        ],
+        "ranked": [
+          "search-3",
+          "search-4",
+          "search-2",
+          "export-2",
+          "export-4"
+        ],
+        "ms": [
+          63.729,
+          57.307,
+          57.538
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which index serves product lookup and who owns Orchid?",
+        "category": "cross_document",
+        "gold": [
+          "search-1",
+          "search-4"
+        ],
+        "ranked": [
+          "search-1",
+          "search-2",
+          "search-4",
+          "search-3",
+          "export-4"
+        ],
+        "ms": [
+          48.0,
+          46.982,
+          53.334
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is Iris updated and how is Inventory paged?",
+        "category": "cross_document",
+        "gold": [
+          "search-2",
+          "search-5"
+        ],
+        "ranked": [
+          "search-2",
+          "search-4",
+          "search-1",
+          "search-5",
+          "backup-4"
+        ],
+        "ms": [
+          37.142,
+          53.024,
+          42.502
+        ],
+        "stable": true
+      },
+      {
+        "question": "What format does Finch read and where does Inventory take escalations?",
+        "category": "cross_document",
+        "gold": [
+          "search-3",
+          "search-5"
+        ],
+        "ranked": [
+          "search-5",
+          "search-3",
+          "search-4",
+          "search-2",
+          "search-1"
+        ],
+        "ms": [
+          41.583,
+          39.916,
+          48.134
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many products are indexed?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-2",
+          "search-1",
+          "search-3",
+          "search-4",
+          "usage-1"
+        ],
+        "ms": [
+          34.564,
+          38.783,
+          40.469
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Finch retry limit?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-2",
+          "search-3",
+          "search-4",
+          "search-5",
+          "alerts-3"
+        ],
+        "ms": [
+          38.821,
+          37.775,
+          53.92
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which region hosts Orchid?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "search-3",
+          "search-4",
+          "search-2",
+          "search-1",
+          "search-5"
+        ],
+        "ms": [
+          31.652,
+          39.025,
+          35.381
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue receives service alerts?",
+        "category": "direct",
+        "gold": [
+          "alerts-1"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-2",
+          "export-1",
+          "export-2",
+          "alerts-3"
+        ],
+        "ms": [
+          41.993,
+          39.837,
+          41.476
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are outage notifications buffered?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-1"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-2",
+          "alerts-5",
+          "alerts-3",
+          "alerts-4"
+        ],
+        "ms": [
+          34.784,
+          36.952,
+          47.44
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the batch size for the Indigo queue?",
+        "category": "direct",
+        "gold": [
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-2",
+          "alerts-5",
+          "alerts-4",
+          "alerts-3"
+        ],
+        "ms": [
+          45.226,
+          45.962,
+          44.271
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which consumer picks up Indigo messages?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-2"
+        ],
+        "ranked": [
+          "alerts-1",
+          "alerts-2",
+          "alerts-3",
+          "alerts-5",
+          "alerts-4"
+        ],
+        "ms": [
+          38.219,
+          38.396,
+          35.371
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway does the Heron worker call?",
+        "category": "direct",
+        "gold": [
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-2",
+          "alerts-4",
+          "alerts-1",
+          "alerts-5"
+        ],
+        "ms": [
+          39.208,
+          40.361,
+          45.607
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Heron forward its messages?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-2",
+          "alerts-4",
+          "alerts-5",
+          "alerts-1"
+        ],
+        "ms": [
+          30.789,
+          38.71,
+          35.66
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the Echo gateway?",
+        "category": "direct",
+        "gold": [
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-1",
+          "export-3"
+        ],
+        "ms": [
+          39.108,
+          37.608,
+          36.977
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who is accountable for Echo delivery infrastructure?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-5",
+          "alerts-1",
+          "alerts-2"
+        ],
+        "ms": [
+          38.055,
+          39.524,
+          36.616
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the Messaging team after hours?",
+        "category": "direct",
+        "gold": [
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-5",
+          "alerts-4",
+          "alerts-3",
+          "export-2",
+          "export-5"
+        ],
+        "ms": [
+          47.711,
+          40.509,
+          44.938
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should overnight messaging incidents be reported?",
+        "category": "paraphrase",
+        "gold": [
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-5",
+          "alerts-4",
+          "alerts-1",
+          "alerts-3",
+          "alerts-2"
+        ],
+        "ms": [
+          41.657,
+          47.353,
+          38.665
+        ],
+        "stable": true
+      },
+      {
+        "question": "What batch size is used to drain service alerts?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-1",
+          "alerts-2"
+        ],
+        "ranked": [
+          "export-2",
+          "export-1",
+          "export-5",
+          "alerts-1",
+          "alerts-2"
+        ],
+        "ms": [
+          41.347,
+          39.823,
+          34.414
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway receives messages from the consumer of Indigo?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-2",
+          "alerts-3"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-1",
+          "alerts-5"
+        ],
+        "ms": [
+          57.815,
+          40.897,
+          65.959
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which team owns the gateway used by Heron?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-3",
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-2",
+          "alerts-5",
+          "export-4"
+        ],
+        "ms": [
+          38.346,
+          39.694,
+          39.728
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I call the Echo owner overnight?",
+        "category": "multi_hop",
+        "gold": [
+          "alerts-4",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-3",
+          "alerts-4",
+          "alerts-2",
+          "export-4",
+          "alerts-1"
+        ],
+        "ms": [
+          40.852,
+          41.543,
+          38.142
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue buffers alerts and who owns Echo?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-1",
+          "alerts-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-1",
+          "alerts-2",
+          "alerts-5"
+        ],
+        "ms": [
+          36.334,
+          38.05,
+          38.149
+        ],
+        "stable": true
+      },
+      {
+        "question": "How big are Indigo batches and how is Messaging contacted?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-2",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-2",
+          "alerts-4",
+          "alerts-1",
+          "alerts-5",
+          "alerts-3"
+        ],
+        "ms": [
+          37.432,
+          44.559,
+          33.502
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which gateway does Heron call and how is Messaging paged?",
+        "category": "cross_document",
+        "gold": [
+          "alerts-3",
+          "alerts-5"
+        ],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-5",
+          "alerts-2",
+          "alerts-1"
+        ],
+        "ms": [
+          34.837,
+          32.229,
+          32.418
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the maximum alert payload?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-1",
+          "usage-2",
+          "alerts-2"
+        ],
+        "ms": [
+          43.333,
+          36.143,
+          37.121
+        ],
+        "stable": true
+      },
+      {
+        "question": "When does Indigo discard expired alerts?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-2",
+          "alerts-1",
+          "alerts-5",
+          "alerts-3",
+          "alerts-4"
+        ],
+        "ms": [
+          29.756,
+          57.16,
+          50.139
+        ],
+        "stable": true
+      },
+      {
+        "question": "Does Echo support SMS?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "alerts-4",
+          "alerts-3",
+          "alerts-5",
+          "alerts-1",
+          "alerts-2"
+        ],
+        "ms": [
+          31.615,
+          37.322,
+          27.748
+        ],
+        "stable": true
+      },
+      {
+        "question": "When does the nightly backup start?",
+        "category": "direct",
+        "gold": [
+          "backup-1"
+        ],
+        "ranked": [
+          "backup-1",
+          "backup-2",
+          "backup-3",
+          "backup-4",
+          "backup-5"
+        ],
+        "ms": [
+          38.762,
+          30.111,
+          36.007
+        ],
+        "stable": true
+      },
+      {
+        "question": "What schedules the overnight data copy?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-1"
+        ],
+        "ranked": [
+          "search-2",
+          "search-4",
+          "search-3",
+          "usage-2",
+          "usage-4"
+        ],
+        "ms": [
+          41.862,
+          34.713,
+          33.51
+        ],
+        "stable": true
+      },
+      {
+        "question": "What does the Maple scheduler launch?",
+        "category": "direct",
+        "gold": [
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "search-3",
+          "backup-4",
+          "backup-3"
+        ],
+        "ms": [
+          40.859,
+          36.164,
+          38.866
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which process gets started by Maple?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "export-3",
+          "backup-4",
+          "export-2"
+        ],
+        "ms": [
+          47.113,
+          40.679,
+          33.228
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the Otter worker upload snapshots?",
+        "category": "direct",
+        "gold": [
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-3",
+          "backup-4",
+          "backup-1",
+          "export-3"
+        ],
+        "ms": [
+          37.371,
+          45.199,
+          34.267
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are compressed copies made by Otter kept?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-2",
+          "backup-4",
+          "export-3",
+          "backup-1"
+        ],
+        "ms": [
+          32.237,
+          33.948,
+          33.304
+        ],
+        "stable": true
+      },
+      {
+        "question": "How long are snapshots retained in the Birch vault?",
+        "category": "direct",
+        "gold": [
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-4",
+          "backup-2",
+          "backup-1",
+          "export-4"
+        ],
+        "ms": [
+          34.028,
+          34.894,
+          39.471
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who looks after Birch and when are old copies removed?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "backup-1",
+          "backup-5",
+          "backup-2"
+        ],
+        "ms": [
+          27.614,
+          29.055,
+          29.782
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the Recovery team?",
+        "category": "direct",
+        "gold": [
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-5",
+          "export-4",
+          "backup-2",
+          "backup-3"
+        ],
+        "ms": [
+          37.676,
+          33.235,
+          27.537
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which channel handles urgent restoration requests?",
+        "category": "paraphrase",
+        "gold": [
+          "backup-5"
+        ],
+        "ranked": [
+          "search-5",
+          "backup-4",
+          "alerts-4",
+          "alerts-3",
+          "search-4"
+        ],
+        "ms": [
+          27.409,
+          30.547,
+          31.337
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which worker is started by the nightly backup scheduler?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-1",
+          "backup-2"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-1",
+          "backup-3",
+          "export-2",
+          "backup-4"
+        ],
+        "ms": [
+          35.827,
+          37.423,
+          34.123
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are snapshots from the worker launched by Maple stored?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-2",
+          "backup-3"
+        ],
+        "ranked": [
+          "backup-2",
+          "backup-3",
+          "backup-1",
+          "backup-4",
+          "export-3"
+        ],
+        "ms": [
+          34.902,
+          39.471,
+          35.275
+        ],
+        "stable": true
+      },
+      {
+        "question": "How long are Otter uploads retained?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-3",
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-3",
+          "backup-2",
+          "backup-4",
+          "backup-1",
+          "backup-5"
+        ],
+        "ms": [
+          30.642,
+          34.633,
+          26.397
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I reach the administrator of Birch for a restore?",
+        "category": "multi_hop",
+        "gold": [
+          "backup-4",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "backup-5",
+          "backup-2",
+          "backup-1"
+        ],
+        "ms": [
+          31.133,
+          34.835,
+          32.569
+        ],
+        "stable": true
+      },
+      {
+        "question": "When do backups start and how long does Birch keep copies?",
+        "category": "cross_document",
+        "gold": [
+          "backup-1",
+          "backup-4"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-3",
+          "backup-1",
+          "backup-5",
+          "backup-2"
+        ],
+        "ms": [
+          28.096,
+          26.642,
+          31.813
+        ],
+        "stable": true
+      },
+      {
+        "question": "What does Maple start and who handles emergency restores?",
+        "category": "cross_document",
+        "gold": [
+          "backup-2",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-1",
+          "backup-2",
+          "backup-5",
+          "backup-3"
+        ],
+        "ms": [
+          30.293,
+          25.414,
+          34.077
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Otter write and how is Recovery contacted?",
+        "category": "cross_document",
+        "gold": [
+          "backup-3",
+          "backup-5"
+        ],
+        "ranked": [
+          "backup-4",
+          "backup-2",
+          "backup-3",
+          "backup-5",
+          "backup-1"
+        ],
+        "ms": [
+          31.892,
+          29.917,
+          34.861
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the restore time guarantee?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-1",
+          "backup-4",
+          "usage-2",
+          "backup-1",
+          "backup-2"
+        ],
+        "ms": [
+          49.231,
+          38.531,
+          31.753
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many replicas does Birch maintain?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "backup-3",
+          "backup-4",
+          "backup-2",
+          "export-3",
+          "backup-1"
+        ],
+        "ms": [
+          33.278,
+          41.638,
+          25.679
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where is the secondary backup region?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "backup-3",
+          "alerts-3",
+          "export-3",
+          "backup-4",
+          "alerts-2"
+        ],
+        "ms": [
+          39.215,
+          30.533,
+          32.548
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which cache serves the usage dashboard?",
+        "category": "direct",
+        "gold": [
+          "usage-1"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-4",
+          "usage-3",
+          "usage-5"
+        ],
+        "ms": [
+          27.357,
+          34.098,
+          27.362
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the consumption chart read its hourly counters?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-1"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-4",
+          "usage-3",
+          "usage-2",
+          "usage-5"
+        ],
+        "ms": [
+          28.474,
+          31.071,
+          31.114
+        ],
+        "stable": true
+      },
+      {
+        "question": "How frequently is the Jade cache populated?",
+        "category": "direct",
+        "gold": [
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-3",
+          "usage-4",
+          "export-4"
+        ],
+        "ms": [
+          34.688,
+          35.606,
+          37.032
+        ],
+        "stable": true
+      },
+      {
+        "question": "What keeps Jade up to date?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "backup-3",
+          "backup-4",
+          "backup-1"
+        ],
+        "ms": [
+          33.895,
+          30.243,
+          28.678
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which stream supplies the Wren aggregator?",
+        "category": "direct",
+        "gold": [
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-2",
+          "usage-4",
+          "usage-1",
+          "usage-5"
+        ],
+        "ms": [
+          33.255,
+          30.147,
+          29.837
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Wren get its event data?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-2",
+          "usage-3",
+          "usage-4",
+          "usage-5",
+          "usage-1"
+        ],
+        "ms": [
+          26.773,
+          30.468,
+          35.529
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who manages the Copper stream?",
+        "category": "direct",
+        "gold": [
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "alerts-3",
+          "usage-5",
+          "alerts-2"
+        ],
+        "ms": [
+          35.949,
+          35.475,
+          35.145
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which engineers are responsible for Copper events?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-5",
+          "alerts-5",
+          "alerts-4"
+        ],
+        "ms": [
+          28.167,
+          33.131,
+          30.626
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where should incidents for the Analytics team be filed?",
+        "category": "direct",
+        "gold": [
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-5",
+          "usage-3",
+          "alerts-4",
+          "usage-1"
+        ],
+        "ms": [
+          31.475,
+          28.406,
+          30.539
+        ],
+        "stable": true
+      },
+      {
+        "question": "How can I report an analytics outage?",
+        "category": "paraphrase",
+        "gold": [
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-5",
+          "export-1",
+          "usage-3",
+          "usage-1"
+        ],
+        "ms": [
+          29.979,
+          32.043,
+          33.405
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often is the cache behind the usage dashboard refreshed?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-1",
+          "usage-2"
+        ],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-4",
+          "usage-3",
+          "usage-5"
+        ],
+        "ms": [
+          32.333,
+          39.756,
+          32.705
+        ],
+        "stable": true
+      },
+      {
+        "question": "What stream supplies the service filling Jade?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-2",
+          "usage-3"
+        ],
+        "ranked": [
+          "usage-2",
+          "usage-4",
+          "usage-3",
+          "usage-1",
+          "usage-5"
+        ],
+        "ms": [
+          32.96,
+          30.073,
+          29.225
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the input stream for Wren?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-3",
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-3",
+          "usage-4",
+          "usage-2",
+          "alerts-5",
+          "alerts-3"
+        ],
+        "ms": [
+          37.983,
+          32.989,
+          35.389
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I contact the manager of Copper during an incident?",
+        "category": "multi_hop",
+        "gold": [
+          "usage-4",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-3",
+          "usage-5",
+          "backup-2",
+          "backup-3"
+        ],
+        "ms": [
+          35.584,
+          49.143,
+          40.38
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which cache serves the dashboard and who manages Copper?",
+        "category": "cross_document",
+        "gold": [
+          "usage-1",
+          "usage-4"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-1",
+          "usage-2",
+          "usage-3",
+          "usage-5"
+        ],
+        "ms": [
+          64.475,
+          35.406,
+          39.793
+        ],
+        "stable": true
+      },
+      {
+        "question": "How frequently is Jade refreshed and where are Analytics incidents filed?",
+        "category": "cross_document",
+        "gold": [
+          "usage-2",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-2",
+          "usage-5",
+          "usage-4",
+          "usage-1",
+          "backup-4"
+        ],
+        "ms": [
+          33.552,
+          33.61,
+          32.653
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which stream feeds Wren and what is the Analytics reporting channel?",
+        "category": "cross_document",
+        "gold": [
+          "usage-3",
+          "usage-5"
+        ],
+        "ranked": [
+          "usage-4",
+          "usage-3",
+          "usage-5",
+          "usage-2",
+          "usage-1"
+        ],
+        "ms": [
+          33.179,
+          46.246,
+          49.068
+        ],
+        "stable": true
+      },
+      {
+        "question": "How many dashboard users are active?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "usage-5",
+          "usage-4",
+          "usage-3"
+        ],
+        "ms": [
+          36.033,
+          30.732,
+          30.828
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Jade cache capacity?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-1",
+          "usage-2",
+          "export-3",
+          "usage-4",
+          "usage-3"
+        ],
+        "ms": [
+          35.422,
+          38.19,
+          50.334
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Copper event retention period?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-4",
+          "usage-3",
+          "usage-1",
+          "usage-2",
+          "usage-5"
+        ],
+        "ms": [
+          41.095,
+          40.668,
+          41.93
+        ],
+        "stable": true
+      }
+    ]
+  }
+}

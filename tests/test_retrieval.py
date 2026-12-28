@@ -91,7 +91,7 @@ class RetrievalTests(TestCase):
         text = "Leading text. " * 30 + "Original evidence."
         index_document(graph_only, self.llm, "model", "Graph only", text)
         self.llm.chat.side_effect = [response("Original evidence."), '{"supported":[true]}']
-        result = run_attributed_graph_rag("unique", graph, self.llm)
+        result = run_attributed_graph_rag("What does unique do?", graph, self.llm)
         source, = result.sources
         self.assertEqual(text[source.start:source.end], source.reference_text)
         self.assertEqual(source.doc_source, "Graph only")

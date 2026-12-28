@@ -1,0 +1,1887 @@
+{
+  "split": "dev",
+  "cutoff": 5,
+  "documents": 25,
+  "questions": 20,
+  "repeats": 3,
+  "neo4j": "neo4j:2026.08.1-community",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "python": "3.13.5",
+  "os": "Windows",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "onnxruntime": "1.23.2",
+  "threads": 2,
+  "dataset_sha256": "9870ce2aed7a12ded4d3990d9940fc0b18bacf7232ff4a3d14ca016dbbf6529f",
+  "summary": {
+    "graph": {
+      "answerable": 17,
+      "negative": 3,
+      "negative_with_hits": 2,
+      "p50_ms": 28.384,
+      "p95_ms": 89.953,
+      "recall": 0.91176,
+      "precision": 0.25882,
+      "mrr": 0.82353,
+      "ndcg": 0.81254,
+      "all_evidence": 0.88235
+    },
+    "fulltext": {
+      "answerable": 17,
+      "negative": 3,
+      "negative_with_hits": 3,
+      "p50_ms": 11.606,
+      "p95_ms": 29.422,
+      "recall": 0.88235,
+      "precision": 0.24706,
+      "mrr": 0.68627,
+      "ndcg": 0.72649,
+      "all_evidence": 0.82353
+    },
+    "vector": {
+      "answerable": 17,
+      "negative": 3,
+      "negative_with_hits": 3,
+      "p50_ms": 21.608,
+      "p95_ms": 39.323,
+      "recall": 0.97059,
+      "precision": 0.27059,
+      "mrr": 1.0,
+      "ndcg": 0.96308,
+      "all_evidence": 0.94118
+    },
+    "hybrid": {
+      "answerable": 17,
+      "negative": 3,
+      "negative_with_hits": 3,
+      "p50_ms": 48.858,
+      "p95_ms": 161.034,
+      "recall": 0.97059,
+      "precision": 0.27059,
+      "mrr": 0.7549,
+      "ndcg": 0.78759,
+      "all_evidence": 0.94118
+    }
+  },
+  "categories": {
+    "graph": {
+      "cross_document": {
+        "answerable": 3,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 24.914,
+        "p95_ms": 48.549,
+        "recall": 1.0,
+        "precision": 0.4,
+        "mrr": 0.83333,
+        "ndcg": 0.83012,
+        "all_evidence": 1
+      },
+      "direct": {
+        "answerable": 5,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 55.959,
+        "p95_ms": 324.551,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 0.9,
+        "ndcg": 0.92619,
+        "all_evidence": 1
+      },
+      "multi_hop": {
+        "answerable": 4,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 23.632,
+        "p95_ms": 44.128,
+        "recall": 0.875,
+        "precision": 0.35,
+        "mrr": 0.875,
+        "ndcg": 0.76525,
+        "all_evidence": 0.75
+      },
+      "negative": {
+        "answerable": 0,
+        "negative": 3,
+        "negative_with_hits": 2,
+        "p50_ms": 21.486,
+        "p95_ms": 28.384
+      },
+      "paraphrase": {
+        "answerable": 5,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 30.795,
+        "p95_ms": 73.582,
+        "recall": 0.8,
+        "precision": 0.16,
+        "mrr": 0.7,
+        "ndcg": 0.72619,
+        "all_evidence": 0.8
+      }
+    },
+    "fulltext": {
+      "cross_document": {
+        "answerable": 3,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 7.389,
+        "p95_ms": 9.385,
+        "recall": 0.83333,
+        "precision": 0.33333,
+        "mrr": 0.77778,
+        "ndcg": 0.72793,
+        "all_evidence": 0.66667
+      },
+      "direct": {
+        "answerable": 5,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 23.5,
+        "p95_ms": 37.87,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 0.76667,
+        "ndcg": 0.82619,
+        "all_evidence": 1
+      },
+      "multi_hop": {
+        "answerable": 4,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 10.172,
+        "p95_ms": 15.435,
+        "recall": 0.875,
+        "precision": 0.35,
+        "mrr": 0.625,
+        "ndcg": 0.69343,
+        "all_evidence": 0.75
+      },
+      "negative": {
+        "answerable": 0,
+        "negative": 3,
+        "negative_with_hits": 3,
+        "p50_ms": 9.46,
+        "p95_ms": 12.311
+      },
+      "paraphrase": {
+        "answerable": 5,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 16.045,
+        "p95_ms": 28.561,
+        "recall": 0.8,
+        "precision": 0.16,
+        "mrr": 0.6,
+        "ndcg": 0.65237,
+        "all_evidence": 0.8
+      }
+    },
+    "vector": {
+      "cross_document": {
+        "answerable": 3,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 19.992,
+        "p95_ms": 22.699,
+        "recall": 1.0,
+        "precision": 0.4,
+        "mrr": 1.0,
+        "ndcg": 0.97324,
+        "all_evidence": 1
+      },
+      "direct": {
+        "answerable": 5,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 24.591,
+        "p95_ms": 53.806,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "all_evidence": 1
+      },
+      "multi_hop": {
+        "answerable": 4,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 19.177,
+        "p95_ms": 23.113,
+        "recall": 0.875,
+        "precision": 0.35,
+        "mrr": 1.0,
+        "ndcg": 0.86315,
+        "all_evidence": 0.75
+      },
+      "negative": {
+        "answerable": 0,
+        "negative": 3,
+        "negative_with_hits": 3,
+        "p50_ms": 17.747,
+        "p95_ms": 20.523
+      },
+      "paraphrase": {
+        "answerable": 5,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 24.764,
+        "p95_ms": 45.983,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "all_evidence": 1
+      }
+    },
+    "hybrid": {
+      "cross_document": {
+        "answerable": 3,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 41.425,
+        "p95_ms": 53.397,
+        "recall": 1.0,
+        "precision": 0.4,
+        "mrr": 1.0,
+        "ndcg": 0.93231,
+        "all_evidence": 1
+      },
+      "direct": {
+        "answerable": 5,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 69.213,
+        "p95_ms": 165.105,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 0.7,
+        "ndcg": 0.77856,
+        "all_evidence": 1
+      },
+      "multi_hop": {
+        "answerable": 4,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 44.099,
+        "p95_ms": 70.525,
+        "recall": 0.875,
+        "precision": 0.35,
+        "mrr": 0.875,
+        "ndcg": 0.82664,
+        "all_evidence": 0.75
+      },
+      "negative": {
+        "answerable": 0,
+        "negative": 3,
+        "negative_with_hits": 3,
+        "p50_ms": 38.504,
+        "p95_ms": 55.875
+      },
+      "paraphrase": {
+        "answerable": 5,
+        "negative": 0,
+        "negative_with_hits": 0,
+        "p50_ms": 62.859,
+        "p95_ms": 185.48,
+        "recall": 1.0,
+        "precision": 0.2,
+        "mrr": 0.56667,
+        "ndcg": 0.67856,
+        "all_evidence": 1
+      }
+    }
+  },
+  "results": {
+    "graph": [
+      {
+        "question": "Which queue handles report export?",
+        "category": "direct",
+        "gold": [
+          "export-1"
+        ],
+        "ranked": [
+          "export-1",
+          "export-2",
+          "alerts-2",
+          "alerts-1",
+          "export-3"
+        ],
+        "ms": [
+          89.953,
+          103.276,
+          142.562
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are printable reports queued?",
+        "category": "paraphrase",
+        "gold": [
+          "export-1"
+        ],
+        "ranked": [],
+        "ms": [
+          20.959,
+          30.339,
+          18.48
+        ],
+        "stable": true
+      },
+      {
+        "question": "What drains the Amber queue?",
+        "category": "direct",
+        "gold": [
+          "export-2"
+        ],
+        "ranked": [
+          "export-2",
+          "export-1",
+          "alerts-2",
+          "alerts-1",
+          "export-3"
+        ],
+        "ms": [
+          70.446,
+          70.53,
+          65.325
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which processor takes work from Amber?",
+        "category": "paraphrase",
+        "gold": [
+          "export-2"
+        ],
+        "ranked": [
+          "export-2",
+          "export-1",
+          "export-3",
+          "export-4"
+        ],
+        "ms": [
+          73.582,
+          54.671,
+          55.158
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the Quartz worker store files?",
+        "category": "direct",
+        "gold": [
+          "export-3"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "alerts-2",
+          "alerts-3",
+          "backup-2"
+        ],
+        "ms": [
+          324.551,
+          55.774,
+          55.959
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the destination for finished Quartz output?",
+        "category": "paraphrase",
+        "gold": [
+          "export-3"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "export-1",
+          "export-4",
+          "export-5"
+        ],
+        "ms": [
+          50.924,
+          30.795,
+          28.082
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the Cedar bucket?",
+        "category": "direct",
+        "gold": [
+          "export-4"
+        ],
+        "ranked": [
+          "export-3",
+          "export-4",
+          "export-2",
+          "export-5",
+          "export-1"
+        ],
+        "ms": [
+          23.52,
+          29.814,
+          27.398
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who is responsible for Cedar storage?",
+        "category": "paraphrase",
+        "gold": [
+          "export-4"
+        ],
+        "ranked": [
+          "export-3",
+          "export-4",
+          "export-5",
+          "export-2",
+          "export-1"
+        ],
+        "ms": [
+          34.371,
+          34.248,
+          36.041
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I page the Storage team?",
+        "category": "direct",
+        "gold": [
+          "export-5"
+        ],
+        "ranked": [
+          "export-5",
+          "export-4",
+          "usage-5",
+          "usage-4",
+          "search-4"
+        ],
+        "ms": [
+          44.754,
+          44.194,
+          42.532
+        ],
+        "stable": true
+      },
+      {
+        "question": "How can I summon the engineers responsible for storage?",
+        "category": "paraphrase",
+        "gold": [
+          "export-5"
+        ],
+        "ranked": [
+          "export-5",
+          "export-4",
+          "export-3",
+          "export-2"
+        ],
+        "ms": [
+          26.182,
+          23.386,
+          23.807
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which worker receives report export jobs?",
+        "category": "multi_hop",
+        "gold": [
+          "export-1",
+          "export-2"
+        ],
+        "ranked": [
+          "export-1",
+          "alerts-2",
+          "alerts-3",
+          "backup-2",
+          "backup-3"
+        ],
+        "ms": [
+          35.716,
+          41.244,
+          40.88
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where do jobs from Amber end up as files?",
+        "category": "multi_hop",
+        "gold": [
+          "export-2",
+          "export-3"
+        ],
+        "ranked": [
+          "export-2",
+          "export-1",
+          "export-3",
+          "export-4"
+        ],
+        "ms": [
+          24.285,
+          44.128,
+          23.463
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the destination used by Quartz?",
+        "category": "multi_hop",
+        "gold": [
+          "export-3",
+          "export-4"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "export-1",
+          "export-4",
+          "export-5"
+        ],
+        "ms": [
+          23.632,
+          21.109,
+          20.453
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I page the owner of Cedar?",
+        "category": "multi_hop",
+        "gold": [
+          "export-4",
+          "export-5"
+        ],
+        "ranked": [
+          "export-3",
+          "export-4",
+          "export-2",
+          "export-5",
+          "export-1"
+        ],
+        "ms": [
+          20.175,
+          23.284,
+          29.565
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue receives PDF jobs and who owns Cedar?",
+        "category": "cross_document",
+        "gold": [
+          "export-1",
+          "export-4"
+        ],
+        "ranked": [
+          "export-3",
+          "export-4",
+          "export-2",
+          "export-1",
+          "alerts-2"
+        ],
+        "ms": [
+          48.549,
+          32.855,
+          29.122
+        ],
+        "stable": true
+      },
+      {
+        "question": "What drains Amber and how do I reach Storage?",
+        "category": "cross_document",
+        "gold": [
+          "export-2",
+          "export-5"
+        ],
+        "ranked": [
+          "export-2",
+          "export-1",
+          "export-5",
+          "export-4",
+          "export-3"
+        ],
+        "ms": [
+          22.824,
+          23.945,
+          24.914
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Quartz write and how is Storage paged?",
+        "category": "cross_document",
+        "gold": [
+          "export-3",
+          "export-5"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "export-5",
+          "export-4",
+          "export-1"
+        ],
+        "ms": [
+          26.974,
+          21.352,
+          22.057
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the PDF size limit?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [],
+        "ms": [
+          6.051,
+          6.41,
+          6.05
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often does Quartz restart?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "export-1",
+          "export-4",
+          "export-5"
+        ],
+        "ms": [
+          21.486,
+          21.896,
+          16.478
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Cedar storage quota?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-3",
+          "export-4",
+          "export-5",
+          "export-2",
+          "export-1"
+        ],
+        "ms": [
+          28.384,
+          24.517,
+          22.837
+        ],
+        "stable": true
+      }
+    ],
+    "fulltext": [
+      {
+        "question": "Which queue handles report export?",
+        "category": "direct",
+        "gold": [
+          "export-1"
+        ],
+        "ranked": [
+          "export-1",
+          "alerts-1",
+          "export-2",
+          "alerts-2"
+        ],
+        "ms": [
+          25.416,
+          23.5,
+          23.612
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are printable reports queued?",
+        "category": "paraphrase",
+        "gold": [
+          "export-1"
+        ],
+        "ranked": [
+          "usage-5"
+        ],
+        "ms": [
+          26.497,
+          19.083,
+          28.255
+        ],
+        "stable": true
+      },
+      {
+        "question": "What drains the Amber queue?",
+        "category": "direct",
+        "gold": [
+          "export-2"
+        ],
+        "ranked": [
+          "alerts-2",
+          "export-1",
+          "export-2",
+          "alerts-1",
+          "alerts-4"
+        ],
+        "ms": [
+          37.091,
+          29.422,
+          27.924
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which processor takes work from Amber?",
+        "category": "paraphrase",
+        "gold": [
+          "export-2"
+        ],
+        "ranked": [
+          "export-1",
+          "export-2",
+          "search-1",
+          "usage-3",
+          "usage-1"
+        ],
+        "ms": [
+          16.045,
+          28.561,
+          18.332
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the Quartz worker store files?",
+        "category": "direct",
+        "gold": [
+          "export-3"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "backup-2",
+          "alerts-3",
+          "backup-3"
+        ],
+        "ms": [
+          37.87,
+          17.479,
+          37.582
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the destination for finished Quartz output?",
+        "category": "paraphrase",
+        "gold": [
+          "export-3"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "alerts-5",
+          "backup-5",
+          "backup-4"
+        ],
+        "ms": [
+          16.252,
+          15.827,
+          16.973
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the Cedar bucket?",
+        "category": "direct",
+        "gold": [
+          "export-4"
+        ],
+        "ranked": [
+          "export-4",
+          "export-3",
+          "alerts-4",
+          "backup-2",
+          "search-4"
+        ],
+        "ms": [
+          15.647,
+          14.581,
+          16.003
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who is responsible for Cedar storage?",
+        "category": "paraphrase",
+        "gold": [
+          "export-4"
+        ],
+        "ranked": [
+          "export-4",
+          "export-5",
+          "export-3",
+          "alerts-5",
+          "backup-5"
+        ],
+        "ms": [
+          10.984,
+          11.118,
+          11.027
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I page the Storage team?",
+        "category": "direct",
+        "gold": [
+          "export-5"
+        ],
+        "ranked": [
+          "export-4",
+          "export-5",
+          "alerts-4",
+          "search-4",
+          "usage-4"
+        ],
+        "ms": [
+          17.132,
+          14.565,
+          13.112
+        ],
+        "stable": true
+      },
+      {
+        "question": "How can I summon the engineers responsible for storage?",
+        "category": "paraphrase",
+        "gold": [
+          "export-5"
+        ],
+        "ranked": [
+          "export-4",
+          "export-5",
+          "alerts-5",
+          "backup-5",
+          "backup-4"
+        ],
+        "ms": [
+          11.188,
+          11.938,
+          13.872
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which worker receives report export jobs?",
+        "category": "multi_hop",
+        "gold": [
+          "export-1",
+          "export-2"
+        ],
+        "ranked": [
+          "export-1",
+          "export-2",
+          "usage-5",
+          "backup-2",
+          "alerts-3"
+        ],
+        "ms": [
+          9.158,
+          8.49,
+          9.961
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where do jobs from Amber end up as files?",
+        "category": "multi_hop",
+        "gold": [
+          "export-2",
+          "export-3"
+        ],
+        "ranked": [
+          "export-1",
+          "export-2",
+          "export-3",
+          "search-1",
+          "usage-3"
+        ],
+        "ms": [
+          10.356,
+          14.423,
+          9.288
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the destination used by Quartz?",
+        "category": "multi_hop",
+        "gold": [
+          "export-3",
+          "export-4"
+        ],
+        "ranked": [
+          "alerts-4",
+          "export-4",
+          "export-3",
+          "export-2",
+          "backup-2"
+        ],
+        "ms": [
+          9.746,
+          13.266,
+          11.606
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I page the owner of Cedar?",
+        "category": "multi_hop",
+        "gold": [
+          "export-4",
+          "export-5"
+        ],
+        "ranked": [
+          "alerts-2",
+          "export-4",
+          "export-3",
+          "alerts-4",
+          "backup-2"
+        ],
+        "ms": [
+          10.726,
+          15.435,
+          10.172
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue receives PDF jobs and who owns Cedar?",
+        "category": "cross_document",
+        "gold": [
+          "export-1",
+          "export-4"
+        ],
+        "ranked": [
+          "export-1",
+          "export-4",
+          "export-2",
+          "usage-5",
+          "alerts-4"
+        ],
+        "ms": [
+          8.19,
+          8.212,
+          9.385
+        ],
+        "stable": true
+      },
+      {
+        "question": "What drains Amber and how do I reach Storage?",
+        "category": "cross_document",
+        "gold": [
+          "export-2",
+          "export-5"
+        ],
+        "ranked": [
+          "export-5",
+          "alerts-2",
+          "export-4",
+          "backup-4",
+          "export-1"
+        ],
+        "ms": [
+          7.389,
+          6.987,
+          6.249
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Quartz write and how is Storage paged?",
+        "category": "cross_document",
+        "gold": [
+          "export-3",
+          "export-5"
+        ],
+        "ranked": [
+          "export-4",
+          "backup-4",
+          "export-5",
+          "export-3",
+          "export-2"
+        ],
+        "ms": [
+          6.518,
+          7.508,
+          6.399
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the PDF size limit?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-1",
+          "alerts-4",
+          "backup-2",
+          "search-4",
+          "usage-4"
+        ],
+        "ms": [
+          12.311,
+          9.743,
+          9.778
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often does Quartz restart?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-3",
+          "export-2"
+        ],
+        "ms": [
+          6.803,
+          5.798,
+          7.167
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Cedar storage quota?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-4",
+          "export-5",
+          "export-3",
+          "alerts-4",
+          "backup-2"
+        ],
+        "ms": [
+          11.531,
+          7.82,
+          9.46
+        ],
+        "stable": true
+      }
+    ],
+    "vector": [
+      {
+        "question": "Which queue handles report export?",
+        "category": "direct",
+        "gold": [
+          "export-1"
+        ],
+        "ranked": [
+          "export-1",
+          "usage-4",
+          "usage-5",
+          "export-2",
+          "alerts-1"
+        ],
+        "ms": [
+          53.806,
+          37.038,
+          39.017
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are printable reports queued?",
+        "category": "paraphrase",
+        "gold": [
+          "export-1"
+        ],
+        "ranked": [
+          "export-1",
+          "usage-5",
+          "export-2",
+          "usage-4",
+          "alerts-2"
+        ],
+        "ms": [
+          39.323,
+          45.983,
+          37.256
+        ],
+        "stable": true
+      },
+      {
+        "question": "What drains the Amber queue?",
+        "category": "direct",
+        "gold": [
+          "export-2"
+        ],
+        "ranked": [
+          "export-2",
+          "alerts-2",
+          "export-1",
+          "alerts-1",
+          "alerts-5"
+        ],
+        "ms": [
+          33.629,
+          29.648,
+          39.501
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which processor takes work from Amber?",
+        "category": "paraphrase",
+        "gold": [
+          "export-2"
+        ],
+        "ranked": [
+          "export-2",
+          "export-1",
+          "export-3",
+          "alerts-2",
+          "backup-2"
+        ],
+        "ms": [
+          32.49,
+          33.095,
+          25.727
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the Quartz worker store files?",
+        "category": "direct",
+        "gold": [
+          "export-3"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "export-5",
+          "usage-1",
+          "usage-2"
+        ],
+        "ms": [
+          26.639,
+          22.391,
+          24.591
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the destination for finished Quartz output?",
+        "category": "paraphrase",
+        "gold": [
+          "export-3"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "usage-4",
+          "alerts-3",
+          "usage-3"
+        ],
+        "ms": [
+          25.319,
+          24.764,
+          24.059
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the Cedar bucket?",
+        "category": "direct",
+        "gold": [
+          "export-4"
+        ],
+        "ranked": [
+          "export-4",
+          "export-3",
+          "alerts-2",
+          "backup-3",
+          "backup-4"
+        ],
+        "ms": [
+          21.843,
+          22.4,
+          20.131
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who is responsible for Cedar storage?",
+        "category": "paraphrase",
+        "gold": [
+          "export-4"
+        ],
+        "ranked": [
+          "export-4",
+          "export-3",
+          "backup-3",
+          "backup-4",
+          "export-5"
+        ],
+        "ms": [
+          21.665,
+          19.468,
+          18.396
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I page the Storage team?",
+        "category": "direct",
+        "gold": [
+          "export-5"
+        ],
+        "ranked": [
+          "export-5",
+          "export-4",
+          "export-3",
+          "backup-4",
+          "backup-3"
+        ],
+        "ms": [
+          22.087,
+          22.449,
+          21.608
+        ],
+        "stable": true
+      },
+      {
+        "question": "How can I summon the engineers responsible for storage?",
+        "category": "paraphrase",
+        "gold": [
+          "export-5"
+        ],
+        "ranked": [
+          "export-5",
+          "export-4",
+          "export-3",
+          "search-5",
+          "search-4"
+        ],
+        "ms": [
+          20.662,
+          22.116,
+          19.204
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which worker receives report export jobs?",
+        "category": "multi_hop",
+        "gold": [
+          "export-1",
+          "export-2"
+        ],
+        "ranked": [
+          "export-1",
+          "export-3",
+          "export-2",
+          "usage-5",
+          "alerts-3"
+        ],
+        "ms": [
+          18.318,
+          18.82,
+          18.269
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where do jobs from Amber end up as files?",
+        "category": "multi_hop",
+        "gold": [
+          "export-2",
+          "export-3"
+        ],
+        "ranked": [
+          "export-2",
+          "export-3",
+          "export-1",
+          "export-5",
+          "backup-3"
+        ],
+        "ms": [
+          20.045,
+          20.146,
+          21.727
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the destination used by Quartz?",
+        "category": "multi_hop",
+        "gold": [
+          "export-3",
+          "export-4"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "export-5",
+          "alerts-4",
+          "usage-5"
+        ],
+        "ms": [
+          16.274,
+          19.177,
+          17.252
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I page the owner of Cedar?",
+        "category": "multi_hop",
+        "gold": [
+          "export-4",
+          "export-5"
+        ],
+        "ranked": [
+          "export-4",
+          "export-3",
+          "export-5",
+          "backup-4",
+          "backup-3"
+        ],
+        "ms": [
+          22.385,
+          23.113,
+          22.022
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue receives PDF jobs and who owns Cedar?",
+        "category": "cross_document",
+        "gold": [
+          "export-1",
+          "export-4"
+        ],
+        "ranked": [
+          "export-1",
+          "export-4",
+          "alerts-2",
+          "export-2",
+          "export-3"
+        ],
+        "ms": [
+          22.699,
+          19.548,
+          19.023
+        ],
+        "stable": true
+      },
+      {
+        "question": "What drains Amber and how do I reach Storage?",
+        "category": "cross_document",
+        "gold": [
+          "export-2",
+          "export-5"
+        ],
+        "ranked": [
+          "export-5",
+          "export-3",
+          "export-2",
+          "export-1",
+          "alerts-2"
+        ],
+        "ms": [
+          20.617,
+          16.994,
+          21.095
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Quartz write and how is Storage paged?",
+        "category": "cross_document",
+        "gold": [
+          "export-3",
+          "export-5"
+        ],
+        "ranked": [
+          "export-3",
+          "export-5",
+          "export-2",
+          "usage-2",
+          "usage-1"
+        ],
+        "ms": [
+          22.202,
+          19.992,
+          17.875
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the PDF size limit?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-1",
+          "alerts-2",
+          "backup-3",
+          "alerts-5",
+          "backup-4"
+        ],
+        "ms": [
+          20.523,
+          17.92,
+          17.571
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often does Quartz restart?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "usage-2",
+          "export-2",
+          "export-3",
+          "usage-1",
+          "search-2"
+        ],
+        "ms": [
+          16.27,
+          18.289,
+          17.284
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Cedar storage quota?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-4",
+          "export-3",
+          "backup-4",
+          "alerts-2",
+          "backup-3"
+        ],
+        "ms": [
+          15.014,
+          18.013,
+          17.747
+        ],
+        "stable": true
+      }
+    ],
+    "hybrid": [
+      {
+        "question": "Which queue handles report export?",
+        "category": "direct",
+        "gold": [
+          "export-1"
+        ],
+        "ranked": [
+          "export-1",
+          "export-2",
+          "alerts-2",
+          "alerts-1",
+          "export-3"
+        ],
+        "ms": [
+          165.105,
+          158.687,
+          148.189
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where are printable reports queued?",
+        "category": "paraphrase",
+        "gold": [
+          "export-1"
+        ],
+        "ranked": [
+          "usage-5",
+          "usage-4",
+          "export-1",
+          "export-2",
+          "export-3"
+        ],
+        "ms": [
+          140.608,
+          183.205,
+          126.593
+        ],
+        "stable": true
+      },
+      {
+        "question": "What drains the Amber queue?",
+        "category": "direct",
+        "gold": [
+          "export-2"
+        ],
+        "ranked": [
+          "alerts-1",
+          "export-2",
+          "export-1",
+          "alerts-3",
+          "alerts-4"
+        ],
+        "ms": [
+          161.034,
+          138.19,
+          102.277
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which processor takes work from Amber?",
+        "category": "paraphrase",
+        "gold": [
+          "export-2"
+        ],
+        "ranked": [
+          "export-1",
+          "export-2",
+          "export-3",
+          "search-1",
+          "search-4"
+        ],
+        "ms": [
+          185.48,
+          85.816,
+          84.129
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does the Quartz worker store files?",
+        "category": "direct",
+        "gold": [
+          "export-3"
+        ],
+        "ranked": [
+          "export-2",
+          "export-3",
+          "backup-2",
+          "export-4",
+          "backup-1"
+        ],
+        "ms": [
+          89.965,
+          66.784,
+          69.213
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the destination for finished Quartz output?",
+        "category": "paraphrase",
+        "gold": [
+          "export-3"
+        ],
+        "ranked": [
+          "export-2",
+          "export-3",
+          "usage-3",
+          "usage-1",
+          "usage-2"
+        ],
+        "ms": [
+          62.859,
+          60.304,
+          64.272
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the Cedar bucket?",
+        "category": "direct",
+        "gold": [
+          "export-4"
+        ],
+        "ranked": [
+          "export-4",
+          "export-3",
+          "alerts-2",
+          "alerts-3",
+          "export-2"
+        ],
+        "ms": [
+          56.233,
+          54.386,
+          50.075
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who is responsible for Cedar storage?",
+        "category": "paraphrase",
+        "gold": [
+          "export-4"
+        ],
+        "ranked": [
+          "export-4",
+          "export-3",
+          "export-5",
+          "backup-4",
+          "export-2"
+        ],
+        "ms": [
+          44.193,
+          50.176,
+          47.848
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I page the Storage team?",
+        "category": "direct",
+        "gold": [
+          "export-5"
+        ],
+        "ranked": [
+          "export-4",
+          "export-5",
+          "export-3",
+          "usage-5",
+          "usage-2"
+        ],
+        "ms": [
+          54.339,
+          50.679,
+          48.706
+        ],
+        "stable": true
+      },
+      {
+        "question": "How can I summon the engineers responsible for storage?",
+        "category": "paraphrase",
+        "gold": [
+          "export-5"
+        ],
+        "ranked": [
+          "export-4",
+          "export-5",
+          "export-3",
+          "alerts-4",
+          "export-2"
+        ],
+        "ms": [
+          54.643,
+          45.409,
+          44.626
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which worker receives report export jobs?",
+        "category": "multi_hop",
+        "gold": [
+          "export-1",
+          "export-2"
+        ],
+        "ranked": [
+          "export-1",
+          "export-2",
+          "export-3",
+          "usage-5",
+          "backup-2"
+        ],
+        "ms": [
+          42.799,
+          43.358,
+          49.544
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where do jobs from Amber end up as files?",
+        "category": "multi_hop",
+        "gold": [
+          "export-2",
+          "export-3"
+        ],
+        "ranked": [
+          "export-3",
+          "export-2",
+          "export-1",
+          "export-5",
+          "export-4"
+        ],
+        "ms": [
+          49.001,
+          70.525,
+          41.754
+        ],
+        "stable": true
+      },
+      {
+        "question": "Who owns the destination used by Quartz?",
+        "category": "multi_hop",
+        "gold": [
+          "export-3",
+          "export-4"
+        ],
+        "ranked": [
+          "export-2",
+          "export-3",
+          "export-4",
+          "alerts-3",
+          "alerts-2"
+        ],
+        "ms": [
+          42.067,
+          47.424,
+          41.498
+        ],
+        "stable": true
+      },
+      {
+        "question": "How do I page the owner of Cedar?",
+        "category": "multi_hop",
+        "gold": [
+          "export-4",
+          "export-5"
+        ],
+        "ranked": [
+          "export-4",
+          "export-3",
+          "alerts-4",
+          "alerts-3",
+          "export-2"
+        ],
+        "ms": [
+          44.099,
+          46.92,
+          48.858
+        ],
+        "stable": true
+      },
+      {
+        "question": "Which queue receives PDF jobs and who owns Cedar?",
+        "category": "cross_document",
+        "gold": [
+          "export-1",
+          "export-4"
+        ],
+        "ranked": [
+          "export-1",
+          "export-4",
+          "export-2",
+          "export-3",
+          "alerts-2"
+        ],
+        "ms": [
+          45.368,
+          43.746,
+          53.397
+        ],
+        "stable": true
+      },
+      {
+        "question": "What drains Amber and how do I reach Storage?",
+        "category": "cross_document",
+        "gold": [
+          "export-2",
+          "export-5"
+        ],
+        "ranked": [
+          "export-5",
+          "export-4",
+          "export-1",
+          "export-2",
+          "export-3"
+        ],
+        "ms": [
+          42.299,
+          41.425,
+          38.963
+        ],
+        "stable": true
+      },
+      {
+        "question": "Where does Quartz write and how is Storage paged?",
+        "category": "cross_document",
+        "gold": [
+          "export-3",
+          "export-5"
+        ],
+        "ranked": [
+          "export-5",
+          "export-4",
+          "export-3",
+          "export-2",
+          "backup-4"
+        ],
+        "ms": [
+          38.444,
+          36.348,
+          36.766
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the PDF size limit?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-3",
+          "backup-4",
+          "export-2",
+          "export-4",
+          "usage-3"
+        ],
+        "ms": [
+          37.486,
+          36.473,
+          41.405
+        ],
+        "stable": true
+      },
+      {
+        "question": "How often does Quartz restart?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-2",
+          "export-3",
+          "usage-1",
+          "usage-3",
+          "export-5"
+        ],
+        "ms": [
+          42.722,
+          48.517,
+          33.18
+        ],
+        "stable": true
+      },
+      {
+        "question": "What is the Cedar storage quota?",
+        "category": "negative",
+        "gold": [],
+        "ranked": [
+          "export-4",
+          "export-3",
+          "export-5",
+          "export-2",
+          "backup-3"
+        ],
+        "ms": [
+          38.504,
+          35.342,
+          55.875
+        ],
+        "stable": true
+      }
+    ]
+  }
+}

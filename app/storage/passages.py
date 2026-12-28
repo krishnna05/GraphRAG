@@ -1,6 +1,6 @@
 """Neo4j storage for passages and their extracted graph."""
 from dataclasses import asdict
-import re
+from app.storage.lexical import lucene_terms
 
 from app.services.embeddings import Space
 from app.storage.neo4j_store import Neo4jGraphStore
@@ -76,11 +76,9 @@ class PassageStore:
             """, vector=vector, limit=limit).data()
 
     def fulltext(self, question: str, limit: int = 20) -> list[dict]:
-        # Quote individual terms so user input cannot supply Lucene operators.
-        terms = list(dict.fromkeys(re.findall(r"\w+", question.casefold())))[:32]
-        if not terms:
+        query = lucene_terms(question)
+        if not query:
             return []
-        query = " OR ".join(f'"{term[:100]}"' for term in terms)
         with self.driver.session() as session:
             return session.run(f"""
                 CALL db.index.fulltext.queryNodes('chunk_text', $terms)
