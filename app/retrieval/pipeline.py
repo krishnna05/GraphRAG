@@ -19,7 +19,7 @@ def run_attributed_graph_rag(
     hits, trace = retrieve_passages(user_query, graph_store, mode, store, embeddings)
     if not hits:
         return AttributedAnswer("No matching passages found. Check that documents are indexed.", [], trace)
-    return _generate(user_query, llm, model_name, hits, trace)
+    return generate_answer(user_query, llm, model_name, hits, trace)
 
 
 def retrieve_passages(
@@ -58,7 +58,7 @@ def retrieve_passages(
     return passages, trace_steps
 
 
-def _generate(user_query, llm, model_name, combined_contexts, trace_steps):
+def generate_answer(user_query, llm, model_name, combined_contexts, trace_steps):
     compiled_context, provenance_reference = build_context(combined_contexts)
     if not provenance_reference:
         return AttributedAnswer("No evidence fits the context budget.", [], trace_steps)

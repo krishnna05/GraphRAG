@@ -10,8 +10,15 @@ class Neo4jGraphStore:
     """Encapsulates Neo4j schema, writes, retrieval and graph traversal."""
 
     def __init__(self, connection_url: str, auth_user: str, auth_pass: str):
-        self.db_driver = GraphDatabase.driver(connection_url, auth=(auth_user, auth_pass))
-        self.ensure_schema()
+        self.db_driver = GraphDatabase.driver(
+            connection_url, auth=(auth_user, auth_pass), max_connection_pool_size=16,
+            connection_timeout=5, connection_acquisition_timeout=10, max_transaction_retry_time=10,
+        )
+        try:
+            self.ensure_schema()
+        except Exception:
+            self.shutdown()
+            raise
 
     def shutdown(self) -> None:
         self.db_driver.close()

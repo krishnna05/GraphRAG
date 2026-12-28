@@ -95,7 +95,7 @@ class OllamaService(LanguageService):
     """Adapt local or cloud Ollama chat to the shared extraction pipeline."""
 
     def __init__(self, host: str):
-        self.client = OllamaClient(host=host)
+        self.client = OllamaClient(host=host, timeout=120)
         self.supports_structured_outputs = urlsplit(host).hostname != "ollama.com"
 
     def chat(self, model: str, prompt: str, *, json_mode: bool) -> str:

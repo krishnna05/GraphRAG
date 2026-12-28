@@ -10,3 +10,4 @@ venv/
 htmlcov/
 .DS_Store
 evaluation/results/*.candidate.json
+.data/

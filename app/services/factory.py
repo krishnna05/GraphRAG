@@ -17,4 +17,4 @@ def language_service() -> LanguageService:
 def embedding_service() -> Embeddings:
     if config.EMBEDDING_PROVIDER == "local":
         return load_minilm()
-    return OllamaEmbeddings(Client(host=config.OLLAMA_HOST))
+    return OllamaEmbeddings(Client(host=config.OLLAMA_HOST, timeout=60))

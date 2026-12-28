@@ -10,7 +10,7 @@ import numpy as np
 from app.demo.corpus import EXAMPLES, TEXTS, TITLES, vectors
 from app.models import AttributedAnswer, SourceAttribution
 from app.retrieval.hybrid import retrieve
-from app.retrieval.pipeline import _generate
+from app.retrieval.pipeline import generate_answer
 from app.services.minilm import load_minilm
 
 
@@ -122,7 +122,7 @@ def answer(question, links, service=None, model="", budget=BUDGET):
             status = "Evidence only · demo request limit reached"
         else:
             try:
-                result = _generate(question, service, model, hits, trace)
+                result = generate_answer(question, service, model, hits, trace)
                 if result.sources:
                     return "Groq answer · model-reviewed citations", result, hits
                 status = "Evidence only · answer could not be verified"
