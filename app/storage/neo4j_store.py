@@ -122,8 +122,8 @@ class Neo4jGraphStore:
 
     def get_stats(self) -> Dict[str, int]:
         with self.db_driver.session() as session:
-            nodes = session.run("MATCH (n:GraphNode) RETURN count(n) AS cnt").single()["cnt"]
-            edges = session.run("MATCH ()-[r:LINKED_TO]->() RETURN count(r) AS cnt").single()["cnt"]
+            nodes = session.run("MATCH (n:GraphNode) RETURN count(n) AS cnt").single(strict=True)["cnt"]
+            edges = session.run("MATCH ()-[r:LINKED_TO]->() RETURN count(r) AS cnt").single(strict=True)["cnt"]
             return {"nodes": nodes, "edges": edges}
 
     def fetch_passages(self, entity_keys: list[str]) -> list[dict]:

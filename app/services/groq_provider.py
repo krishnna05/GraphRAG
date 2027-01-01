@@ -11,7 +11,7 @@ class GroqService(LanguageService):
         self._api_key = api_key
 
     def chat(self, model: str, prompt: str, *, json_mode: bool) -> str:
-        payload = {
+        payload: dict[str, object] = {
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
             "max_completion_tokens": 3072 if json_mode else 1536,

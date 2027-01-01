@@ -1,4 +1,5 @@
 """Prepare all model outputs before starting the database transaction."""
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.ingestion.chunker import split_document
@@ -21,6 +22,7 @@ def index_document(
 ) -> IngestionResult:
     if store.space != (embeddings.space if embeddings else None):
         raise ValueError("Embedding model and index must match.")
+    vectors: Sequence[list[float] | None]
     if embeddings is None:
         chunks = split_document(name, text)
         vectors = [None] * len(chunks)

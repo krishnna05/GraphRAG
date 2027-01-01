@@ -58,11 +58,16 @@ class PassageStore:
             MERGE (c)-[:MENTIONS]->(e)
         """, rows=rows, model=self.space.model if self.space else None).consume()
 
+    def _require_space(self) -> Space:
+        if self.space is None:
+            raise ValueError("Passage retrieval requires a configured embedding space.")
+        return self.space
+
     def search(self, vector: list[float], limit: int = 6) -> list[dict]:
-        if len(vector) != self.space.dimensions:
+        space = self._require_space()
+        if len(vector) != space.dimensions:
             raise ValueError("Vector dimensions do not match the selected index.")
         with self.driver.session() as session:
-            space = self.space
             return session.run(f"""
                 CYPHER 25
                 MATCH (c:Chunk)
@@ -83,7 +88,7 @@ class PassageStore:
             return session.run(f"""
                 CALL db.index.fulltext.queryNodes('chunk_text', $terms)
                 YIELD node AS c, score AS relevance
-                WHERE c.{self.space.field} IS NOT NULL
+                WHERE c.{self._require_space().field} IS NOT NULL
                 MATCH (d:Document)-[:HAS_CHUNK]->(c)
                 RETURN c.chunk_id AS name, c.text AS chunk, [d.name] AS sources,
                        c.start_offset AS offset, relevance
@@ -102,7 +107,7 @@ class PassageStore:
                     RETURN p, target LIMIT 50
                 }}
                 MATCH (target)<-[:MENTIONS]-(c:Chunk)<-[:HAS_CHUNK]-(d:Document)
-                WHERE c.{self.space.field} IS NOT NULL AND c.chunk_id <> $seeds[priority]
+                WHERE c.{self._require_space().field} IS NOT NULL AND c.chunk_id <> $seeds[priority]
                 WITH c, d, priority, length(p) AS hops,
                      [r IN relationships(p) |
                         startNode(r).name + ' -' + r.type + '-> ' + endNode(r).name] AS route

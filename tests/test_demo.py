@@ -11,6 +11,14 @@ from app.demo.runtime import Budget, answer
 
 
 class DemoTests(TestCase):
+    def test_admin_opens_without_external_services(self):
+        settings = load_settings(env={"OLLAMA_MODEL": "custom-model"})
+        with patch("frontend.ui.ui_settings", return_value=settings):
+            page = AppTest.from_file("../ui.py").run(timeout=30)
+            self.assertFalse(page.exception)
+            self.assertEqual(page.sidebar.selectbox[0].value, "custom-model")
+            self.assertEqual(len(page.tabs), 3)
+
     @patch("app.demo.runtime.load_minilm")
     def test_offline_examples(self, encoder):
         service = Mock()

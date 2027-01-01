@@ -12,6 +12,13 @@ from app.storage.passages import PassageStore
 
 
 class ProviderTests(TestCase):
+    def test_graph_only_store_rejects_embedding_queries(self):
+        store = PassageStore(MagicMock(), None)
+        for method, argument in [(store.search, [1.0]), (store.fulltext, "query"),
+                                 (store.expand, ["seed"])]:
+            with self.subTest(method=method.__name__), self.assertRaisesRegex(ValueError, "embedding space"):
+                method(argument)
+
     def test_missing_key(self):
         with self.assertRaisesRegex(ValueError, "GROQ_API_KEY"):
             GroqService(" ")

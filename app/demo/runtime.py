@@ -17,7 +17,7 @@ from app.services.minilm import load_minilm
 class Budget:
     """Rolling per-process limit. One reservation covers generation and review."""
     def __init__(self):
-        self.times = deque()
+        self.times: deque[float] = deque()
         self.lock = Lock()
 
     def reserve(self):
@@ -57,13 +57,17 @@ class Snapshot:
 
     def fulltext(self, question, limit):
         keywords = terms(question)
-        scores = [len(keywords & terms(title + " " + text)) for title, text in zip(TITLES, TEXTS)]
+        scores = [len(keywords & terms(title + " " + text))
+                  for title, text in zip(TITLES, TEXTS, strict=True)]
         return [row(i) for i in sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
                 if scores[i]][:limit]
 
     def expand(self, seeds, limit):
-        queue = deque((int(seed.split("-")[-1]), [], None) for seed in seeds)
-        seen, related = set(), []
+        queue: deque[tuple[int, list[str], int | None]] = deque(
+            (int(seed.split("-")[-1]), [], None) for seed in seeds
+        )
+        seen: set[int] = set()
+        related: list[dict] = []
         while queue and len(related) < limit:
             current, path, previous = queue.popleft()
             if len(path) == 2:

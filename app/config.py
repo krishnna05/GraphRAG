@@ -51,7 +51,7 @@ def load_settings(*, env: Mapping[str, str] | None = None,
     env = os.environ if env is None else env
 
     def get(name: str, default: str = "") -> str:
-        value = env.get(name)
+        value: object = env.get(name)
         if not value and secrets is not None:
             value = secrets.get(name)
         return str(value or default)

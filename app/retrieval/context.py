@@ -2,7 +2,9 @@
 
 
 def build_context(rows: list[dict], max_bytes: int = 6400, limit: int = 8):
-    lines, references, seen = [], {}, set()
+    lines: list[str] = []
+    references: dict[str, dict] = {}
+    seen: set[str] = set()
     remaining = max_bytes
     for row in rows:
         if len(lines) == limit:

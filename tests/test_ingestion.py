@@ -1,3 +1,4 @@
+from itertools import pairwise
 from unittest import TestCase
 from unittest.mock import Mock
 
@@ -15,7 +16,7 @@ class IngestionTests(TestCase):
         for c in chunks:
             self.assertEqual(c.text, text[c.start:c.end])
             self.assertLessEqual(len(c.text), 50)
-        for a, b in zip(chunks, chunks[1:]):
+        for a, b in pairwise(chunks):
             self.assertEqual(a.end - b.start, 8)
 
     def test_invalid_input(self):

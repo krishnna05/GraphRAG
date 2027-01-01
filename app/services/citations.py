@@ -34,7 +34,7 @@ def resolve_claims(raw: str, references: dict) -> list[list[SourceAttribution]]:
             raise InvalidEvidence("Claim must be one line without embedded references.")
         if not isinstance(evidence, list) or not 1 <= len(evidence) <= 8:
             raise InvalidEvidence("Missing or excessive evidence.")
-        group = []
+        group: list[SourceAttribution] = []
         for entry in evidence:
             if not isinstance(entry, dict) or set(entry) != {"id", "quote"}:
                 raise InvalidEvidence("Invalid citation.")

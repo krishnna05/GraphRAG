@@ -4,8 +4,8 @@ from math import fsum
 
 
 def fuse(**rankings: list[dict]) -> list[dict]:
-    rows = {}
-    ranks = defaultdict(dict)
+    rows: dict[str, dict] = {}
+    ranks: defaultdict[str, dict[str, int]] = defaultdict(dict)
     for channel, hits in rankings.items():
         seen = set()
         for hit in hits:

@@ -99,6 +99,8 @@ class OllamaService(LanguageService):
         self.supports_structured_outputs = urlsplit(host).hostname != "ollama.com"
 
     def chat(self, model: str, prompt: str, *, json_mode: bool) -> str:
-        options = {"format": "json"} if json_mode and self.supports_structured_outputs else {}
-        result = self.client.chat(model=model, messages=[{"role": "user", "content": prompt}], **options)
+        result = self.client.chat(
+            model=model, messages=[{"role": "user", "content": prompt}],
+            format="json" if json_mode and self.supports_structured_outputs else None,
+        )
         return result["message"]["content"]

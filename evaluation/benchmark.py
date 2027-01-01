@@ -76,12 +76,12 @@ def run(graph, split, repeats):
     store = PassageStore(graph, encoder.space)
     docs = populate(store, encoder)
     queries = [case for case in cases() if case.split == split]
-    data = {mode: [] for mode in MODES}
+    data: dict[str, list[dict]] = {mode: [] for mode in MODES}
     for mode in MODES:
         retrieve_passages("Amber queue", graph, mode, store, encoder)
     rng = random.Random(42)
     for case in queries:
-        samples = {mode: [] for mode in MODES}
+        samples: dict[str, list[tuple[list[str], float]]] = {mode: [] for mode in MODES}
         for _ in range(repeats):
             for mode in rng.sample(MODES, len(MODES)):
                 start = perf_counter()

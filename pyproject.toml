@@ -1,0 +1,24 @@
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B"]
+
+[tool.mypy]
+files = ["app", "evaluation", "frontend", "demo.py", "ui.py", "scripts/check.py"]
+check_untyped_defs = true
+warn_unused_ignores = true
+
+# These binary packages ship without PEP 561 type markers.
+[[tool.mypy.overrides]]
+module = ["onnxruntime", "tokenizers"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["app", "frontend", "evaluation"]
+
+[tool.coverage.report]
+fail_under = 70
+precision = 2
+show_missing = true
+skip_empty = true
