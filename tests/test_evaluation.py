@@ -1,5 +1,7 @@
 from collections import Counter
+import json
 from math import log2
+from pathlib import Path
 from unittest import TestCase
 
 from evaluation.dataset import CHAINS, cases
@@ -7,6 +9,17 @@ from evaluation.metrics import score, summarize
 
 
 class EvaluationTests(TestCase):
+    def test_saved_benchmark_summaries(self):
+        results = Path(__file__).resolve().parents[1] / "evaluation" / "results"
+        for filename in ("dev_before.json", "dev.json", "test.json"):
+            with self.subTest(report=filename):
+                report = json.loads((results / filename).read_text(encoding="utf-8"))
+                expected = {
+                    mode: summarize(rows, report["cutoff"])
+                    for mode, rows in report["results"].items()
+                }
+                self.assertEqual(report["summary"], expected)
+
     def test_dataset_integrity(self):
         rows = list(cases())
         self.assertEqual(len({q.question for q in rows}), 100)

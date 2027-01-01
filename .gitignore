@@ -4,6 +4,11 @@ __pycache__/
 venv/
 .env
 .env.*
+!/.env.example
+.vscode/*
+!/.vscode/tasks.json
+.ruff_cache/
+.mypy_cache/
 .streamlit/secrets.toml
 .pytest_cache/
 .coverage
