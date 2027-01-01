@@ -94,8 +94,8 @@ Text to analyze:
 class OllamaService(LanguageService):
     """Adapt local or cloud Ollama chat to the shared extraction pipeline."""
 
-    def __init__(self, host: str):
-        self.client = OllamaClient(host=host, timeout=120)
+    def __init__(self, host: str, *, headers: dict[str, str] | None = None):
+        self.client = OllamaClient(host=host, timeout=120, headers=headers)
         self.supports_structured_outputs = urlsplit(host).hostname != "ollama.com"
 
     def chat(self, model: str, prompt: str, *, json_mode: bool) -> str:

@@ -1,7 +1,7 @@
 """Public portfolio demo, isolated from the administrative UI."""
 import streamlit as st
 
-from app import config
+from frontend.settings import ui_settings
 from app.demo.aura import connect, read_links
 from app.demo.corpus import EXAMPLES, LINKS
 from app.demo.runtime import answer
@@ -9,10 +9,10 @@ from app.services.groq_provider import GroqService
 
 
 @st.cache_data(ttl=300, show_spinner=False)
-def graph():
-    if config.NEO4J_PASSWORD and config.NEO4J_URI.startswith("neo4j+s://"):
+def graph(uri, user, _password):
+    if _password and uri.startswith("neo4j+s://"):
         try:
-            with connect(config.NEO4J_URI, config.NEO4J_USER, config.NEO4J_PASSWORD) as driver:
+            with connect(uri, user, _password) as driver:
                 return "Neo4j Aura", read_links(driver)
         except Exception:
             return "Bundled graph · Aura unavailable", LINKS
@@ -24,6 +24,7 @@ def main():
     st.caption("GRAPHRAG    /    READ-ONLY DEMO    /    KRISHNA VISHWAKARMA")
     st.title("Ask TaskBoard")
     st.write("Explore six fictional product documents. Follow each answer back to the exact source text.")
+    config = ui_settings()
     service = GroqService(config.GROQ_API_KEY) if config.GROQ_API_KEY else None
     questions = list(EXAMPLES)
     choice = st.radio("Choose a question", questions + ["Ask your own question"])
@@ -42,7 +43,7 @@ def main():
         question = choice
 
     with st.spinner("Finding evidence…"):
-        backend, links = graph()
+        backend, links = graph(config.NEO4J_URI, config.NEO4J_USER, config.NEO4J_PASSWORD)
         status, result, hits = answer(question, links, service, config.DEMO_MODEL)
     st.divider()
     st.caption(status)

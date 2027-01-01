@@ -1,81 +1,84 @@
+"""Shared runtime settings. Only the frontend supplies Streamlit secrets."""
 import os
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
-import streamlit as st
-from streamlit.errors import StreamlitSecretNotFoundError
+
+@dataclass(frozen=True)
+class Settings:
+    NEO4J_URI: str
+    NEO4J_USER: str
+    NEO4J_PASSWORD: str = field(repr=False)
+    OLLAMA_HOST: str
+    OLLAMA_API_KEY: str = field(repr=False)
+    GROQ_API_KEY: str = field(repr=False)
+    LLM_PROVIDER: str
+    EMBEDDING_PROVIDER: str
+    DEFAULT_MODEL: str
+    DEMO_MODEL: str
+
+    @property
+    def AVAILABLE_MODELS(self) -> tuple[str, ...]:
+        if self.LLM_PROVIDER == "groq" or self.OLLAMA_HOST == "https://ollama.com":
+            return (self.DEFAULT_MODEL,)
+        return tuple(dict.fromkeys((self.DEFAULT_MODEL, "llama3.2", "mistral", "phi3")))
+
+    def ollama_headers(self) -> dict[str, str]:
+        return {"Authorization": f"Bearer {self.OLLAMA_API_KEY}"} if self.OLLAMA_API_KEY else {}
 
 
-def _get_setting(name: str, default: str) -> str:
-    value = os.getenv(name)
-    if value:
-        return value
-
+def _endpoint(name: str, value: str, default: str, schemes: tuple[str, ...]) -> str:
+    value = value.strip().rstrip("/")
+    if not value or value.startswith("/"):
+        return default
+    if "://" not in value:
+        value = f"{schemes[0]}://{value}"
     try:
-        return str(st.secrets[name])
-    except (KeyError, StreamlitSecretNotFoundError):
-        return default
+        url = urlsplit(value)
+        if url.hostname in {"0.0.0.0", "::"}:
+            return default
+        if (url.scheme not in schemes or not url.hostname or url.username is not None
+                or url.port == 0 or any(c.isspace() for c in value)):
+            raise ValueError
+    except ValueError:
+        raise ValueError(f"Invalid {name} endpoint.") from None
+    return value
 
 
-def _running_in_docker() -> bool:
-    return os.path.exists("/.dockerenv") or os.getenv("IS_DOCKER", "").lower() in {"1", "true", "yes"}
+def load_settings(*, env: Mapping[str, str] | None = None,
+                  secrets: Mapping[str, object] | None = None) -> Settings:
+    env = os.environ if env is None else env
 
+    def get(name: str, default: str = "") -> str:
+        value = env.get(name)
+        if not value and secrets is not None:
+            value = secrets.get(name)
+        return str(value or default)
 
-def _normalize_host_url(value: str, default: str, scheme: str) -> str:
-    if not value:
-        return default
+    docker = os.path.exists("/.dockerenv") or get("IS_DOCKER").lower() in {"1", "true", "yes"}
+    neo4j = "bolt://neo4j:7687" if docker else "bolt://localhost:7687"
+    ollama = "http://ollama:11434" if docker else "http://localhost:11435"
+    host = _endpoint("OLLAMA_HOST", get("OLLAMA_HOST"), ollama, ("http", "https"))
+    provider = get("LLM_PROVIDER", "ollama").strip().lower()
+    encoder = get("EMBEDDING_PROVIDER", "local" if provider == "groq" else "ollama").strip().lower()
+    if provider not in {"groq", "ollama"}:
+        raise ValueError("LLM_PROVIDER must be groq or ollama.")
+    if encoder not in {"local", "ollama"}:
+        raise ValueError("EMBEDDING_PROVIDER must be local or ollama.")
 
-    cleaned = value.strip()
-    if "0.0.0.0" in cleaned or cleaned.startswith("[::]") or cleaned.startswith("::"):
-        return default
-
-    if cleaned.startswith("http://") or cleaned.startswith("https://"):
-        return cleaned
-    if cleaned.startswith(("bolt://", "bolt+s://", "neo4j://", "neo4j+s://")):
-        return cleaned
-    if cleaned.startswith("/"):
-        return default
-
-    return f"{scheme}{cleaned}" if not cleaned.startswith(scheme) else cleaned
-
-
-DEFAULT_NEO4J_URI = "bolt://neo4j:7687" if _running_in_docker() else "bolt://localhost:7687"
-DEFAULT_OLLAMA_HOST = "http://ollama:11434" if _running_in_docker() else "http://localhost:11435"
-
-NEO4J_URI = _normalize_host_url(_get_setting("NEO4J_URI", DEFAULT_NEO4J_URI), DEFAULT_NEO4J_URI, "bolt://")
-
-NEO4J_USER = _get_setting(
-    "NEO4J_USER",
-    "neo4j",
-)
-
-NEO4J_PASSWORD = _get_setting(
-    "NEO4J_PASSWORD",
-    "",
-)
-
-OLLAMA_HOST = _normalize_host_url(_get_setting("OLLAMA_HOST", DEFAULT_OLLAMA_HOST), DEFAULT_OLLAMA_HOST, "http://")
-
-DEFAULT_MODEL = _get_setting(
-    "OLLAMA_MODEL",
-    "llama3.2",
-)
-
-ollama_api_key = _get_setting("OLLAMA_API_KEY", "")
-if ollama_api_key:
-    os.environ["OLLAMA_API_KEY"] = ollama_api_key
-
-LLM_PROVIDER = _get_setting("LLM_PROVIDER", "ollama").strip().lower()
-EMBEDDING_PROVIDER = _get_setting(
-    "EMBEDDING_PROVIDER", "local" if LLM_PROVIDER == "groq" else "ollama"
-).strip().lower()
-GROQ_API_KEY = _get_setting("GROQ_API_KEY", "").strip()
-if LLM_PROVIDER not in {"groq", "ollama"} or EMBEDDING_PROVIDER not in {"local", "ollama"}:
-    raise ValueError("Expected LLM_PROVIDER groq/ollama and EMBEDDING_PROVIDER local/ollama.")
-
-if LLM_PROVIDER == "groq":
-    DEFAULT_MODEL = _get_setting("GROQ_MODEL", "openai/gpt-oss-20b")
-    AVAILABLE_MODELS = [DEFAULT_MODEL]
-elif OLLAMA_HOST.rstrip("/") == "https://ollama.com":
-    AVAILABLE_MODELS = ["gemma4:31b"]
-else:
-    AVAILABLE_MODELS = ["llama3.2", "mistral", "phi3"]
-DEMO_MODEL = _get_setting("GROQ_MODEL", "openai/gpt-oss-20b")
+    groq_model = get("GROQ_MODEL", "openai/gpt-oss-20b")
+    ollama_model = get("OLLAMA_MODEL", "gemma4:31b" if host == "https://ollama.com" else "llama3.2")
+    return Settings(
+        NEO4J_URI=_endpoint("NEO4J_URI", get("NEO4J_URI"), neo4j,
+                            ("bolt", "bolt+s", "bolt+ssc", "neo4j", "neo4j+s", "neo4j+ssc")),
+        NEO4J_USER=get("NEO4J_USER", "neo4j"),
+        NEO4J_PASSWORD=get("NEO4J_PASSWORD"),
+        OLLAMA_HOST=host,
+        OLLAMA_API_KEY=get("OLLAMA_API_KEY").strip(),
+        GROQ_API_KEY=get("GROQ_API_KEY").strip(),
+        LLM_PROVIDER=provider,
+        EMBEDDING_PROVIDER=encoder,
+        DEFAULT_MODEL=groq_model if provider == "groq" else ollama_model,
+        DEMO_MODEL=groq_model,
+    )

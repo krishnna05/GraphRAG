@@ -1,7 +1,7 @@
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 GRAPHRAG_JOB_DB=/data/jobs.sqlite3
 WORKDIR /srv
-COPY requirements.txt requirements-api.txt ./
+COPY requirements-core.txt requirements-api.txt ./
 RUN pip install --no-cache-dir -r requirements-api.txt \
     && useradd -m -u 10001 graphrag \
     && mkdir /data && chown graphrag /data

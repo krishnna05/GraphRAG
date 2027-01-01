@@ -4,6 +4,7 @@ from unittest.mock import Mock, patch
 
 from streamlit.testing.v1 import AppTest
 
+from app.config import load_settings
 from app.demo.aura import connect, read_links, seed
 from app.demo.corpus import EXAMPLES, LINKS, TEXTS
 from app.demo.runtime import Budget, answer
@@ -38,7 +39,7 @@ class DemoTests(TestCase):
             answer("x" * 241, LINKS)
 
     def test_public_controls(self):
-        with patch("app.config.GROQ_API_KEY", ""), patch("app.config.NEO4J_PASSWORD", ""):
+        with patch("frontend.demo.ui_settings", return_value=load_settings(env={})):
             page = AppTest.from_file("../demo.py").run(timeout=30)
             self.assertFalse(page.exception)
             self.assertEqual(len(page.expander), 7)

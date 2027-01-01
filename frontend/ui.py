@@ -2,13 +2,14 @@ import streamlit as st
 from app.ingestion.pipeline import index_document
 from app.storage.passages import PassageStore
 
-from app.config import AVAILABLE_MODELS, DEFAULT_MODEL, NEO4J_PASSWORD, NEO4J_URI, NEO4J_USER, LLM_PROVIDER, EMBEDDING_PROVIDER
+from frontend.settings import ui_settings
 from app.storage.neo4j_store import Neo4jGraphStore
 from app.services.factory import embedding_service, language_service
 from app.retrieval.pipeline import run_attributed_graph_rag
 
 def main() -> None:
     st.set_page_config(page_title="GraphRAG", page_icon="🔍", layout="wide")
+    config = ui_settings()
     st.title("GraphRAG: Knowledge Graph-based Retrieval-Augmented Generation")
     st.markdown("Developed by Krishna Vishwakarma | Powered by Neo4j and configurable language models")
     st.divider()
@@ -22,28 +23,30 @@ def main() -> None:
     st.sidebar.markdown("### **GraphRAG**")
     st.sidebar.divider()
     st.sidebar.header("⚙️ Graph Configuration")
-    if NEO4J_PASSWORD:
-        db_uri = NEO4J_URI
-        db_user = NEO4J_USER
-        db_pass = NEO4J_PASSWORD
+    if config.NEO4J_PASSWORD:
+        db_uri = config.NEO4J_URI
+        db_user = config.NEO4J_USER
+        db_pass = config.NEO4J_PASSWORD
         st.sidebar.caption("Neo4j connection is managed by the app deployment.")
     else:
-        db_uri = st.sidebar.text_input("Neo4j Database URI", NEO4J_URI)
-        db_user = st.sidebar.text_input("Neo4j Username", NEO4J_USER)
+        db_uri = st.sidebar.text_input("Neo4j Database URI", config.NEO4J_URI)
+        db_user = st.sidebar.text_input("Neo4j Username", config.NEO4J_USER)
         db_pass = st.sidebar.text_input("Neo4j Password", type="password")
-    model_choice = st.sidebar.selectbox(f"Inference model ({LLM_PROVIDER})", AVAILABLE_MODELS, index=AVAILABLE_MODELS.index(DEFAULT_MODEL) if DEFAULT_MODEL in AVAILABLE_MODELS else 0)
+    model_choice = st.sidebar.selectbox(
+        f"Inference model ({config.LLM_PROVIDER})", config.AVAILABLE_MODELS
+    )
 
     mode = st.sidebar.selectbox(
         "Retrieval mode", ["Hybrid", "Vector", "Graph"],
-        index=0 if EMBEDDING_PROVIDER == "local" else 2,
+        index=0 if config.EMBEDDING_PROVIDER == "local" else 2,
         help="Hybrid combines vector similarity, keyword search and graph paths. "
              "Vector and Hybrid share indexed passages. Graph uses entity matching only.",
     )
     semantic = mode != "Graph"
     if semantic:
-        model_label = "MiniLM (CPU)" if EMBEDDING_PROVIDER == "local" else "EmbeddingGemma (Ollama)"
+        model_label = "MiniLM (CPU)" if config.EMBEDDING_PROVIDER == "local" else "EmbeddingGemma (Ollama)"
         st.sidebar.caption(f"{model_label}. Re-index documents when switching embedding models.")
-    if LLM_PROVIDER == "groq":
+    if config.LLM_PROVIDER == "groq":
         st.sidebar.info("Groq processes submitted text, questions and retrieved context. Use public data only.")
 
     if "has_nodes" not in st.session_state:
@@ -77,8 +80,8 @@ def main() -> None:
             try:
                 with st.spinner("Extracting elements and relationships using LLM..."):
                     store = Neo4jGraphStore(db_uri, db_user, db_pass)
-                    llm = language_service()
-                    encoder = embedding_service() if semantic else None
+                    llm = language_service(config)
+                    encoder = embedding_service(config) if semantic else None
                     indexed = index_document(
                         PassageStore(store, encoder.space if encoder else None), llm, model_choice,
                         user_doc_name, document_payload, embeddings=encoder,
@@ -113,8 +116,8 @@ def main() -> None:
                 with st.spinner("Traversing graph and resolving query..."):
                     store = Neo4jGraphStore(db_uri, db_user, db_pass)
                     rag_result = run_attributed_graph_rag(
-                        user_query, store, language_service(), model_choice,
-                        embeddings=embedding_service() if semantic else None, hybrid=mode == "Hybrid",
+                        user_query, store, language_service(config), model_choice,
+                        embeddings=embedding_service(config) if semantic else None, hybrid=mode == "Hybrid",
                     )
                 st.subheader("🔬 Path Traversals & Trace Logs")
                 for step in rag_result.execution_steps:
@@ -156,7 +159,7 @@ def main() -> None:
             finally:
                 if store:
                     store.shutdown()
-        if LLM_PROVIDER != "groq" and st.button("🗑️ Clear Database Graph"):
+        if config.LLM_PROVIDER != "groq" and st.button("🗑️ Clear Database Graph"):
             store = None
             try:
                 store = Neo4jGraphStore(db_uri, db_user, db_pass)

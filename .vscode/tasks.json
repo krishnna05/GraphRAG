@@ -6,7 +6,7 @@
       "type": "process",
       "command": "${workspaceFolder}/.venv/bin/python",
       "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
-      "args": ["-m", "pip", "install", "-r", "requirements-api.txt"],
+      "args": ["-m", "pip", "install", "-r", "requirements-dev.txt"],
       "problemMatcher": []
     },
     {

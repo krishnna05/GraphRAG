@@ -35,7 +35,9 @@ def seed(driver):
 
 
 if __name__ == "__main__":
-    from app.config import NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD
+    from app.config import load_settings
 
-    with connect(NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD) as database:
+    config = load_settings()
+
+    with connect(config.NEO4J_URI, config.NEO4J_USER, config.NEO4J_PASSWORD) as database:
         seed(database)
